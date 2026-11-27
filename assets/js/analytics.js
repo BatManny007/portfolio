@@ -40,7 +40,18 @@
       return;
     }
 
-    var social = href.match(/\/\/(?:www\.)?(linkedin|dribbble|x)\.com/);
+    var article = href.match(/(?:^|\/)writing\/([\w-]+)\.html/);
+    if (article) {
+      posthog.capture('article_clicked', { article: article[1] });
+      return;
+    }
+
+    if (href.indexOf('mailto:') === 0) {
+      posthog.capture('contact_email_clicked');
+      return;
+    }
+
+    var social = href.match(/\/\/(?:www\.)?(linkedin|dribbble|github|x)\.com/);
     if (social) {
       posthog.capture('social_link_clicked', { network: social[1] });
     }
