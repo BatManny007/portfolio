@@ -8,8 +8,14 @@
   var host = location.hostname;
   var isLocal = location.protocol === 'file:' || host === 'localhost' || host === '127.0.0.1' || host.endsWith('.local');
 
+  // Don't track visitors in Nigeria (by browser time zone). PostHog also drops
+  // Nigeria-located events server-side in case the time zone is different.
+  var tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var isNigeria = tz === 'Africa/Lagos';
+
   // No-op stub so calls like posthog.capture() never throw when tracking is off.
-  if (POSTHOG_KEY.indexOf('REPLACE') !== -1 || isLocal) {
+  if (POSTHOG_KEY.indexOf('REPLACE') !== -1 || isLocal || isNigeria) {
     window.posthog = window.posthog || { capture: function () {}, __disabled: true };
     return;
   }
