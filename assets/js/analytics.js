@@ -8,14 +8,18 @@
   var host = location.hostname;
   var isLocal = location.protocol === 'file:' || host === 'localhost' || host === '127.0.0.1' || host.endsWith('.local');
 
-  // Don't track visitors in Nigeria (by browser time zone). PostHog also drops
-  // Nigeria-located events server-side in case the time zone is different.
-  var tz = '';
-  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-  var isNigeria = tz === 'Africa/Lagos';
+  // Owner opt-out, remembered per browser. Visit any page with ?notrack to stop
+  // tracking yourself on this device, or ?track to turn it back on.
+  var isOwner = false;
+  try {
+    var params = new URLSearchParams(location.search);
+    if (params.has('notrack')) localStorage.setItem('bm_notrack', '1');
+    if (params.has('track')) localStorage.removeItem('bm_notrack');
+    isOwner = localStorage.getItem('bm_notrack') === '1';
+  } catch (e) {}
 
   // No-op stub so calls like posthog.capture() never throw when tracking is off.
-  if (POSTHOG_KEY.indexOf('REPLACE') !== -1 || isLocal || isNigeria) {
+  if (POSTHOG_KEY.indexOf('REPLACE') !== -1 || isLocal || isOwner) {
     window.posthog = window.posthog || { capture: function () {}, __disabled: true };
     return;
   }
