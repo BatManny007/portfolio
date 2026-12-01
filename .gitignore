@@ -1,2 +1,7 @@
 .DS_Store
 .claude/
+
+# Archived case studies, kept locally only
+work/razor-wallet.html
+work/pendax.html
+work/elite-global.html
