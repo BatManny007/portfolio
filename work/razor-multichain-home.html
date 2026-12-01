@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Razor Wallet Multi-Chain Home - UX Case Study</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="../assets/js/analytics.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/bat-cursor.js" defer></script>
+  <style>
+    /* ─── Bat-logo cursor (hotspot = centre of the logo) ─── */
+    :root {
+      --cursor-default: url("../assets/cursor/bat.svg") 20 8, auto;
+      --cursor-pointer: url("../assets/cursor/bat-pointer.svg") 20 8, pointer;
+    }
+    html, body { cursor: var(--cursor-default); }
+    a, button, label, select, summary, [role="button"] { cursor: var(--cursor-pointer); }
+
+    :root {
+      --bg: #000;
+      --panel: rgba(255, 255, 255, 0.05);
+      --panel-strong: rgba(255, 255, 255, 0.08);
+      --line: rgba(255, 255, 255, 0.12);
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.72);
+      --soft: rgba(255, 255, 255, 0.52);
+      --accent: #54daff;
+      --accent-2: #33badf;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      --radius: 22px;
+      --content: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .page {
+      width: min(var(--content), calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 120px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 16px;
+      padding: 20px 0 34px;
+    }
+
+    /* Language Toggle */
+    /* Language Dropdown */
+    .lang-dropdown {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .lang-dropdown-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: Orbitron, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      cursor: var(--cursor-pointer);
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .lang-dropdown-btn:hover,
+    .lang-dropdown.open .lang-dropdown-btn {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .lang-current-flag { font-size: 15px; line-height: 1; }
+    .lang-current { font-size: 12px; }
+
+    .lang-arrow {
+      font-size: 9px;
+      opacity: 0.6;
+      transition: transform 0.2s ease;
+      margin-left: 2px;
+    }
+
+    .lang-dropdown.open .lang-arrow { transform: rotate(180deg); }
+
+    .lang-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 155px;
+      background: rgba(8, 8, 12, 0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 6px;
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);
+      animation: dropdownFadeIn 0.18s ease;
+    }
+
+    @keyframes dropdownFadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .lang-dropdown.open .lang-dropdown-menu { display: flex; }
+
+    .lang-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: Orbitron, monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.65);
+      cursor: var(--cursor-pointer);
+      text-align: left;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-option:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+    .lang-option.active { color: var(--accent); background: rgba(255,255,255,0.06); }
+    .lang-option .opt-flag { font-size: 16px; line-height: 1; }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: Orbitron, monospace;
+      letter-spacing: 0.08em;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .back span {
+      font-size: 20px;
+      line-height: 1;
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      padding-bottom: 96px;
+    }
+
+    .hero-banner {
+      margin-bottom: 28px;
+    }
+
+    .hero-banner img {
+      width: 100%;
+      height: auto;
+      border-radius: 0;
+      display: block;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+      font-family: Orbitron, monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-copy {
+      max-width: 1240px;
+    }
+
+    .hero-kicker {
+      margin: 0 0 10px;
+      font-family: Orbitron, monospace;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--soft);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Orbitron, monospace;
+      font-size: clamp(42px, 5vw, 72px);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: 0;
+      color: var(--text);
+    }
+
+    .subhead {
+      margin: 14px 0 0;
+      font-size: clamp(18px, 2vw, 22px);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .lede {
+      max-width: 66ch;
+      margin: 18px 0 0;
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 40px;
+    }
+
+    .meta-card,
+    .section,
+    .screen-shot,
+    .note-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: none;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .meta-card {
+      background: rgba(10,10,10,0.92);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 26px;
+      box-shadow: 0 18px 55px rgba(0,0,0,0.45);
+      backdrop-filter: blur(10px);
+      padding: 18px;
+      min-height: 110px;
+    }
+
+    .meta-label {
+      display: block;
+      margin-bottom: 8px;
+      font-family: Orbitron, monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--soft);
+    }
+
+    .meta-value {
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .section {
+      padding: 56px 0 0;
+      margin-top: 72px;
+      background: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    .section h2 {
+      margin: 0 0 14px;
+      font-family: Orbitron, monospace;
+      font-size: 1.45rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .section h3 {
+      margin: 0 0 10px;
+      font-family: Orbitron, monospace;
+      font-size: 1.02rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .section p,
+    .section li {
+      color: var(--muted);
+    }
+
+    .section p {
+      margin: 0 0 12px;
+    }
+
+    .section p:last-child { margin-bottom: 0; }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .callout {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-left: 3px solid var(--accent);
+      color: var(--text);
+    }
+
+    .section-split {
+      display: block;
+    }
+
+    .split-gap {
+      margin-top: clamp(96px, 10vw, 180px);
+    }
+
+    .text {
+      min-width: 0;
+      max-width: 72ch;
+      margin-bottom: 22px;
+    }
+
+    .note-card {
+      padding: 18px 18px 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .note-card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-family: Orbitron, monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .screen-shot {
+      overflow: hidden;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      width: min(100%, 1120px);
+      margin: 0 auto;
+    }
+
+    .screen-shot img {
+      width: 100%;
+      aspect-ratio: 1512 / 982;
+      object-fit: cover;
+      border-radius: calc(var(--radius) - 10px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .screen-shot.full picture { display: block; }
+
+    .screen-shot.full img {
+      aspect-ratio: auto;
+      object-fit: contain;
+    }
+
+    .screen-shot figcaption {
+      padding: 12px 2px 2px;
+      color: var(--soft);
+      font-size: 0.92rem;
+    }
+
+    .list {
+      margin: 14px 0 0;
+      padding-left: 18px;
+    }
+
+    .list li { margin: 8px 0; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-top: 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      background: rgba(255,255,255,0.02);
+    }
+
+    th, td {
+      padding: 14px 14px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    th {
+      font-family: Orbitron, monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--soft);
+      background: rgba(255,255,255,0.03);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .footer-note {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--soft);
+      font-size: 0.94rem;
+    }
+
+    .screen-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,184,74,0.4);
+      background: rgba(255,184,74,0.12);
+      color: var(--text);
+      font-family: Orbitron, monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .screen-cta:hover {
+      border-color: rgba(255,184,74,0.7);
+      background: rgba(255,184,74,0.18);
+    }
+
+    @media (max-width: 980px) {
+      .grid.cols-2,
+      .grid.cols-3,
+      .bonus-grid,
+      .hero-meta,
+      .section-split {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        margin-top: 44px;
+      }
+
+      h1 {
+        font-size: clamp(36px, 10vw, 58px);
+      }
+
+      .split-gap {
+        margin-top: 72px;
+      }
+    }
+
+    /* ─── Grey template additions ─── */
+
+
+    .disclaimer {
+      margin-top: 28px;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--soft);
+      font-size: 0.92rem;
+    }
+
+    .tldr {
+      margin-top: 28px;
+      padding: 22px 24px;
+      border-left: 3px solid var(--accent);
+      background: rgba(255,255,255,0.03);
+      border-radius: 0 16px 16px 0;
+    }
+    .tldr strong {
+      display: block;
+      margin-bottom: 8px;
+      font-family: Orbitron, monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .section-num {
+      display: block;
+      margin-bottom: 6px;
+      font-family: Orbitron, monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--soft);
+    }
+
+    .option-card {
+      padding: 22px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.03);
+    }
+    .option-card h3 { margin-bottom: 8px; }
+    .option-card .tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-family: Orbitron, monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--soft);
+    }
+    .option-card.chosen { border-color: var(--accent); }
+    .option-card.chosen .tag { border-color: var(--accent); color: var(--accent); }
+    .option-card h4 {
+      margin: 14px 0 4px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .option-card ul { margin: 0; padding-left: 18px; }
+    .option-card li { margin: 4px 0; font-size: 0.95rem; }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .stat {
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+    }
+    .stat .stat-label {
+      display: block;
+      font-family: Orbitron, monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--soft);
+    }
+    .stat .stat-value {
+      display: block;
+      margin: 10px 0 6px;
+      font-family: Orbitron, monospace;
+      font-size: 1.5rem;
+      color: var(--text);
+    }
+    .stat .stat-note { font-size: 0.88rem; color: var(--soft); }
+
+    td.win { color: var(--accent); }
+
+
+    @media (max-width: 980px) {
+      .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    blockquote.quote { margin: 18px 0; padding: 14px 18px; border-left: 3px solid var(--accent); color: var(--text); font-style: italic; background: rgba(255,255,255,0.03); border-radius: 0 12px 12px 0; }
+    .table-note { margin-top: 10px; color: var(--soft); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="back" href="../index.html#project-grid" aria-label="Back to project grid"><span>←</span> <span data-i18n="cs.back">Back</span></a>
+      <div class="lang-dropdown" style="margin-left: auto;">
+        <button type="button" class="lang-dropdown-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+          <span class="lang-current-flag">🇬🇧</span>
+          <span class="lang-current">EN</span>
+          <span class="lang-arrow">▾</span>
+        </button>
+        <div class="lang-dropdown-menu" role="listbox">
+          <button type="button" class="lang-option active" data-lang="en"><span class="opt-flag">🇬🇧</span> English</button>
+          <button type="button" class="lang-option" data-lang="fr"><span class="opt-flag">🇫🇷</span> Français</button>
+          <button type="button" class="lang-option" data-lang="es"><span class="opt-flag">🇪🇸</span> Español</button>
+          <button type="button" class="lang-option" data-lang="de"><span class="opt-flag">🇩🇪</span> Deutsch</button>
+          <button type="button" class="lang-option" data-lang="ja"><span class="opt-flag">🇯🇵</span> 日本語</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ══ HERO ══ -->
+    <section class="hero">
+      <div class="eyebrow">Case Study · Razor Wallet</div>
+
+      <div class="hero-banner">
+        <img src="../assets/images/razor-multichain-home-user-flow.png" alt="How version B works, in three phone screens: All networks with a $12,342.54 total; a Networks sheet with a donut chart and Movement, Base and Arbitrum ticked; and the home screen filtered to 3 networks showing $8,640.80">
+      </div>
+
+      <div class="hero-copy">
+        <p class="hero-kicker">Redesigning where Razor Wallet users see their money across seven chains</p>
+        <h1>Every chain, your choice</h1>
+        <div class="subhead">I redesigned the multi-chain home, tested it against the shipped app with 20 people, and used where people tripped up to shape what ships</div>
+
+        <div class="hero-meta">
+          <div class="meta-card">
+            <span class="meta-label">Role</span>
+            <div class="meta-value">Product designer: research, interaction design, prototype, test design and analysis</div>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">Team</span>
+            <div class="meta-value">Me, working with Razor's founder and engineers</div>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">Timeline</span>
+            <div class="meta-value">October 2026</div>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">Platform</span>
+            <div class="meta-value">Razor Wallet, a non-custodial crypto wallet (mobile)</div>
+          </div>
+        </div>
+
+        <div class="tldr">
+          <strong>TL;DR</strong>
+          Razor went multi-chain, but its home screen still showed one chain at a time. I replaced a cycling "All chains" pill with a multi-select network switcher. In a test with 20 people, it was rated far easier (6.8 vs 5.7 out of 7) and 14 of 17 people with a preference chose it, for the control it gives over which balances they see. People who use several wallets used it as accurately as the old design; people with a single wallet found multi-chain balances hard on either version, and they're who Razor most needs to reach. Razor's team decided to ship it, with one fix from testing built in.
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat"><span class="stat-label">Ease, out of 7</span><span class="stat-value">6.8 vs 5.7</span><span class="stat-note">New vs shipped, p = 0.003</span></div>
+          <div class="stat"><span class="stat-label">Preferred the new design</span><span class="stat-value">14 of 17</span><span class="stat-note">People with a preference, p = 0.013</span></div>
+          <div class="stat"><span class="stat-label">Show two chains at once</span><span class="stat-value">55% vs 0%</span><span class="stat-note">Not possible on the shipped app</span></div>
+          <div class="stat"><span class="stat-label">Outcome</span><span class="stat-value">Shipping</span><span class="stat-note">With one fix from testing</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="section-num">01</span>
+      <h2>One chain at a time, in a wallet with seven</h2>
+      <p>Until 2026 Razor supported only Movement. It now holds money on Movement, Sui, Aptos, Cedra, Ethereum, Arbitrum and Base, but the home screen still behaved like a one-chain wallet. The shipped home has an "All chains" pill under the balance, and each tap cycles to the next chain. That caused three problems:</p>
+      <ul class="list">
+        <li><strong>All or one.</strong> You can't see more than one chain at a time. In testing, 0% of people could show Movement and Arbitrum together on version A.</li>
+        <li><strong>No jumping.</strong> To reach Base you tap through every chain before it.</li>
+        <li><strong>Logos only.</strong> People who don't know a chain's mark can't tell where their money is. Several testers said they didn't recognise Base's logo, which Base had recently rebranded.</li>
+      </ul>
+      <figure class="screen-shot full" style="margin: 28px auto 0; max-width: 720px;">
+        <img src="../assets/images/razor-multichain-home-before-after.png" alt="Version A, the shipped home with an All chains pill under the balance, beside version B with an All networks switcher in the header and rows that name each token's chain" loading="lazy">
+        <figcaption>A is the home screen as shipped and tested; B is the redesign. Both use the same balances.</figcaption>
+      </figure>
+      <p style="margin-top: 28px;">Most Razor users are still on Movement, where they outnumber Aptos users 3 to 1 (Razor data, 23 October 2026). Razor doesn't want to be a Movement-only wallet: the goal is for people to hold and use money on the other chains too. Ethereum, Arbitrum and Base went live in August 2026, but Razor hasn't announced them yet because the EVM features aren't finished. Going multi-chain only pays off if people use the new chains, and a home screen that shows one chain at a time hides them. The home screen had to be ready before the announcement.</p>
+      <p>Razor is non-custodial, so it can't track everything people do with their money, but it can see what they sign. Razor will judge success by whether users sign more transactions on EVM and other non-Movement chains. The redesign and the EVM announcement will land close together, so that number won't separate the design's effect from the launch's. For the design itself, testing is the main evidence.</p>
+      <div class="callout">The goal: let people see their overall balance and any chain's balance at a glance, and pick more than one chain when they need to.</div>
+    </section>
+
+    <section class="section">
+      <span class="section-num">02</span>
+      <h2>What I borrowed, and why</h2>
+      <p>I studied how leading wallets handle multi-chain balances on Mobbin and took one pattern from each of three apps.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Question</th><th>Pattern chosen</th><th>Seen in</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Where do you switch chains?</td><td>An "All networks" switcher in the header; the big balance follows it</td><td>OKX</td><td>One control, always visible, and the total always matches what you're looking at</td></tr>
+            <tr><td>How do you narrow the token list?</td><td>Network chips inside a Filters sheet</td><td>Base</td><td>Filters sit next to the list they affect</td></tr>
+            <tr><td>How does each token row show its chain?</td><td>A chain badge plus a "Token · Chain" subtitle</td><td>Trust Wallet, MoonPay</td><td>The badge is fast to scan; the written name helps people who don't know the logo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top: 22px;">Two requirements came later: people must be able to select more than one chain, and the switcher should show each chain's share of the total. For that I borrowed Grey's donut-chart breakdown.</p>
+    </section>
+
+    <section class="section">
+      <span class="section-num">03</span>
+      <h2>Decision 1: one selection in the header that everything follows</h2>
+      <p>I considered putting chain choice only in the Filters sheet. Filters narrow the token list, but the big balance at the top would not follow them, so the number people read first could disagree with the list. I moved chain selection to one header switcher instead, so the total always matches what you're looking at.</p>
+      <p>Tapping it opens a sheet with a donut of each chain's share and a multi-select checklist with each chain's balance and percentage. The total, the label ("ARBITRUM BALANCE") and the token list all follow the selection. The Filters chips are a second door into the same selection: changing one updates the other, so the total, the pill and the list can never disagree. Rows drop the " · Chain" suffix when one network is selected, because it's redundant, and keep it when several are in view.</p>
+      <p>The trade-offs: in A, one tap moved you to the next chain; in B, reaching any chain means opening a sheet first, a small cost on every switch. And two controls for one selection must always stay in sync, in design and in code.</p>
+      <figure class="screen-shot full" style="margin: 28px auto 0; max-width: 760px;">
+        <img src="../assets/images/razor-multichain-home-options-explored.png" alt="Filtering to Arbitrum two ways: with filters only, rejected, the total still shows every chain; with the header switcher, chosen, the total shows Arbitrum's balance" loading="lazy">
+        <figcaption>Filtering to Arbitrum two ways. With filters only, the total still shows every chain.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section">
+      <span class="section-num">04</span>
+      <h2>Decision 2: answers you can read without tapping</h2>
+      <p>In A, every answer is behind taps: you cycle the pill until the chain you want appears. In B, a lot is readable at a glance. Every token row names its chain, the switcher shows each chain's balance and share of the total, and the donut's centre adds up whatever is ticked.</p>
+      <p>The trade-off is density: every row carries a longer subtitle, and the sheet shows seven balances at once. Razor's founder preferred B, but pointed out that A was less visually demanding. People don't always need to change the screen to get their answer, and that showed in testing: on "Which network holds the most of your money?", 95% got it right on B against 85% on A.</p>
+      <h3 style="margin-top: 28px;">When there's nothing, or almost nothing, to show</h3>
+      <p>A new wallet reads $0.00, and the list offers one next step: Receive. Balances under $1.00 are hidden by default, but never silently: the list says how many are hidden and offers Show, which reveals, for example, 0.42 USDT on Ethereum.</p>
+      <figure class="screen-shot full" style="margin: 28px auto 0; max-width: 860px;">
+        <img src="../assets/images/razor-multichain-home-edge-states.png" alt="Three home screens: an empty wallet at $0.00 with a Receive button, a list noting one small balance hidden, and the same list with the 0.42 USDT on Ethereum shown" loading="lazy">
+        <figcaption>Edge states. An empty wallet points to Receive; a hidden small balance is counted and one tap away.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section">
+      <span class="section-num">05</span>
+      <h2>The test: criteria first, then 20 people</h2>
+      <p>20 people did the same four tasks on both versions. Half started on A, half on B, and part 2 used different amounts so nobody could answer from memory. Each task had a 90-second limit and an ease rating (1 to 7), with a preference question at the end. I fixed the success criteria before anyone took part.</p>
+      <p>I recruited 20 crypto wallet users from my own network: 8 use Razor, 11 use only other wallets such as Phantom, MetaMask, Trust Wallet and OKX, and 1 didn't say. 18 took the test on a phone. People from my own network may be kinder to a design they know is mine, and that would inflate ease and preference most, the two criteria B won. I also split the results by how many wallets people use (see below).</p>
+      <p>I built the test as a small web app: consent, a prototype of both versions, tap logging, optional screen recording, and a dashboard that scored each criterion live.</p>
+    </section>
+
+    <section class="section">
+      <span class="section-num">06</span>
+      <h2>People found B easier and chose it for the control</h2>
+      <p>People rated B clearly easier (6.8 vs 5.7 out of 7, Wilcoxon signed-rank, p = 0.003) and 14 of the 17 people with a preference chose it (binomial test, p = 0.013). The reason they gave was control over what they see:</p>
+      <blockquote class="quote">"The option to select individual balances to show and also adding the name of the network, not just the logo icon."</blockquote>
+      <p>Preference and ease are the results I weigh most. The home screen is read-only: misreading a balance there moves no money, and the send screen shows the real balance for the chosen chain before anything is signed. The mistakes that cost people money happen at signing, and this redesign doesn't touch that step.</p>
+      <p>Misreads on the home screen still matter for the goal, though: if people read the total as Base's balance, they aren't seeing their chains. The first fix below, choices that apply as you tick so the total always follows the selection, is aimed at that. What the home screen has to do is make people want to look at, and use, their other chains.</p>
+    </section>
+
+    <section class="section">
+      <span class="section-num">07</span>
+      <h2>Where people tripped: a new pattern takes learning</h2>
+      <p>A multi-select network switcher with a balance breakdown is new to most wallet users, so I expected a learning curve. Splitting people by how many wallets they use shows where it sits:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Group</th><th>People</th><th>Tasks finished, A vs B</th><th>Wrong answers, A vs B</th><th>Ease, A vs B</th><th>Chose B</th></tr></thead>
+          <tbody>
+            <tr><td>Several wallets, including Razor</td><td>7</td><td>90% vs 90%</td><td>1 vs 2 of 21</td><td>5.3 vs 6.9</td><td>6 of 6 with a preference</td></tr>
+            <tr><td>Several wallets, no Razor</td><td>5</td><td>93% vs 93%</td><td>0 vs 1 of 15</td><td>4.3 vs 6.7</td><td>5 of 5</td></tr>
+            <tr><td>One wallet only</td><td>7</td><td>43% vs 57%</td><td>8 vs 9 of 21</td><td>6.8 vs 6.8</td><td>3 of 6 with a preference</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">1 participant didn't say which wallets they use.</p>
+      <p style="margin-top: 22px;">People who juggle several wallets used B as accurately as A, found it far easier, and all 11 with a preference chose it. People with one wallet struggled on both versions, A included, so their difficulty is with multi-chain balances in general, not this design. They're also the people Razor most needs to win over as it goes multi-chain.</p>
+      <p>Exposure helped. People who met B after doing the tasks once on A got 4 answers wrong on B; people who met B first got 9. Part of that is knowing the tasks, so it's a hint, not proof. The two fixes below aim to shorten that curve.</p>
+    </section>
+
+    <section class="section">
+      <span class="section-num">08</span>
+      <h2>The criteria I set in advance, and what the logs showed</h2>
+      <p>Before testing I set seven success criteria. Looking back, scoring a read-only screen on wrong answers was the wrong measure, but I show them as planned. B met 2 of 7 strictly, or 3 on a fairer reading.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Criterion</th><th>Target</th><th>A (shipped)</th><th>B (new)</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Ease (1 to 7)</td><td>B at least A + 1 (Wilcoxon signed-rank)</td><td>5.7</td><td>6.8 (p = 0.003)</td><td class="win">Met</td></tr>
+            <tr><td>Preference</td><td>Majority prefer B (binomial test)</td><td>3 people</td><td>14 people (p = 0.013)</td><td class="win">Met</td></tr>
+            <tr><td>Completion</td><td>B at least 80% and at least A</td><td>72%</td><td>78%</td><td>Missed</td></tr>
+            <tr><td>Wrong answers</td><td>B 50% lower</td><td>17%</td><td>22%</td><td>Missed</td></tr>
+            <tr><td>Time on task (median)</td><td>B 30% faster (Wilcoxon signed-rank)</td><td>10.0 s</td><td>9.2 s (p = 0.65)</td><td>Missed</td></tr>
+            <tr><td>Back to everything</td><td>B at least 90%</td><td>70%</td><td>70%</td><td>Missed</td></tr>
+            <tr><td>Two networks</td><td>B at least 80%</td><td>0%</td><td>55%</td><td>Missed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top: 22px;"><strong>A fairer reading.</strong> My pass rule for "reach a state" tasks checked the home screen, not what the person saw. Four people failed that rule even though the sheet already showed the right answer (see below). Counting them as passes, which I decided after seeing the data, completion rises to 82% and meets its target, and Two networks rises to 65%.</p>
+      <p>B had 15 attempts marked wrong on the two "reach a state" tasks. The tap logs explain most of them: 4 people had selected the right networks but didn't tap "Show", and 9 had no taps logged at all. The other 2 opened and closed the sheet, or tapped token rows instead of the switcher.</p>
+      <p>The four who selected the right networks didn't fail. Ticking Movement and Arbitrum made the donut read "2 networks, $3,006.18", their combined balance, and tapping "Select all" showed every network. They had what the task asked for, so tapping "Show" to change the home screen behind felt pointless. That's not a user error; it's a step the design didn't need.</p>
+      <figure class="screen-shot full" style="margin: 28px auto; max-width: 860px;">
+        <img src="../assets/images/razor-multichain-home-research-finding.png" alt="A tester's screen with the Networks sheet open: Movement and Arbitrum ticked, the donut reading 2 networks, $3,006.18, and the Show 2 networks button not tapped" loading="lazy">
+        <figcaption>From one session recording, just before "I'm done": the sheet already shows the combined balance. Only the home screen behind it is unchanged.</figcaption>
+      </figure>
+      <p>Nine attempts had no taps in the log. The 4 with recordings point to a network glitch on the participant's side: their taps never reached the log. These attempts tell us nothing about the design. They stay as failures in the criteria table above, so B's figures there are, if anything, too low: excluding them, Two networks on B would be 11 of 14 and Back to everything 14 of 17.</p>
+      <p>One more pattern: on the Base task, five people who started on B answered $12,342.54, the overall total, instead of filtering first. One tester said they didn't recognise Base's new logo, and none of the six who missed Base on B use Coinbase Wallet, Base's home wallet, but that's too few people to prove the logo is the cause, so I'll watch for it after launch.</p>
+    </section>
+
+    <section class="section">
+      <span class="section-num">09</span>
+      <h2>Shipping, and what comes next</h2>
+      <p>I made two changes and left everything that tested well alone.</p>
+      <p><strong>Choices apply as you make them.</strong> Testers showed that the sheet is the answer, so the design now treats it that way. Each tick updates the home screen straight away; you can see the pill and the balance change behind the sheet. "Select all" becomes an "All networks" checkbox, and one "Done" button replaces "Clear" and "Show 3 networks". Closing the sheet any way keeps your choice.</p>
+      <figure class="screen-shot full" style="margin: 28px auto; max-width: 860px;">
+        <img src="../assets/images/razor-multichain-home-shipping-annotated.png" alt="The Networks sheet as tested, with Clear and Show 3 networks buttons, beside the sheet as shipping, with an All networks checkbox, a single Done button and the pill behind already reading 3 networks, marked with numbered callouts" loading="lazy">
+        <figcaption>As tested, the sheet waited for "Show 3 networks". Shipping, the pill behind the sheet already reads "3 networks", and "Done" only closes the sheet.</figcaption>
+      </figure>
+      <p><strong>One tap back to everything.</strong> The active network chip above the token list gets a ✕, and tapping anywhere on the chip clears the filter, so getting back no longer depends on the sheet.</p>
+      <figure class="screen-shot full" style="margin: 28px auto; max-width: 420px;">
+        <img src="../assets/images/razor-multichain-home-chip-after.png" alt="Home screen filtered to three networks, with a 3 networks chip and a clear button above the token list" loading="lazy">
+        <figcaption>Coming after launch: the "3 networks ✕" chip clears the filter in one tap.</figcaption>
+      </figure>
+      <p>Razor's team decided to ship B because people preferred it. B ships with the first fix, choices that apply as you make them; the clearable chip and further UI improvements follow after launch. Neither fix has been tested yet. After launch, Razor will judge the redesign by whether people sign more transactions on EVM and other non-Movement chains.</p>
+    </section>
+
+    <section class="section">
+      <span class="section-num">10</span>
+      <h2>What I'd do differently</h2>
+      <ul class="list">
+        <li><strong>Start from the questions, not the controls.</strong> My research asked "where do you switch chains?" Testing showed people come to the home screen with questions: how much is on Base, which chain holds the most. B won where people could read the answer without tapping. Next time I'd list those questions first and design the screen to answer them.</li>
+        <li><strong>Don't force people to confirm what they can already see.</strong> The sheet already showed the combined balance, so "Show networks" felt like an extra step. If a view shows the result, treat it as the result.</li>
+        <li><strong>Never rely on a logo alone.</strong> Logos change: Base rebranded, and some testers didn't recognise the new mark. Every chain should carry its name in text wherever it appears.</li>
+        <li><strong>Measure what people achieve, not what the screen says.</strong> My pass rule checked the app's state, the tap log missed some taps, and a 30% time target was too fine to detect with 20 people. Next time I'd check the instruments against recordings first and define success as "got the answer". I'd also weigh mistakes by what they cost: misreading a balance on a read-only screen isn't sending from the wrong chain.</li>
+      </ul>
+      <div class="footer-note">
+        UX Case Study · Razor Wallet multi-chain home · Product design, prototype and usability test · 2026
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
