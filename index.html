@@ -1721,13 +1721,14 @@
           <button class="filter-btn" data-filter="case-study" data-i18n="filter.caseStudy">Case Study</button>
           <button class="filter-btn" data-filter="vibe-coded" data-i18n="filter.vibeCoded">Vibe-Coded</button>
           <button class="filter-btn" data-filter="side-quests" data-i18n="filter.sideQuests">Side Quests</button>
-          <button class="filter-btn" data-filter="brand-visual" data-i18n="filter.brandVisual">Brand & Visual</button>
+          <!-- Brand & Visual tab hidden: no cards in that category right now. -->
+          <!-- <button class="filter-btn" data-filter="brand-visual" data-i18n="filter.brandVisual">Brand & Visual</button> -->
         </div>
 
         <!-- Project grid — real HTML so it's visible to crawlers/scrapers.
              To add/edit a project, edit a card below. The `data-category`
              attribute drives the filter tabs (space-separated categories).
-             Archived (not shown): razor-dao, unity-core, white-dogs. -->
+             Archived (not shown): razor-dao, unity-core, white-dogs, pendax, elite-global. -->
         <div class="project-grid" id="project-grid">
 
           <a class="project-card" href="work/grey.html" target="_self" rel="noopener noreferrer" data-category="case-study side-quests">
@@ -1760,25 +1761,7 @@
             </div>
           </a>
 
-          <a class="project-card" href="work/elite-global.html" target="_self" rel="noopener noreferrer" data-category="case-study brand-visual">
-            <div class="card-thumbnail"><img src="assets/images/elite-global.png" alt="Onboarding That Feels Like a Conversation, Not a Form by Elite Global AI" loading="lazy"></div>
-            <div class="card-info">
-              <div class="card-title" data-i18n="card.elite.title">Onboarding That Feels Like a Conversation, Not a Form</div>
-              <div class="card-tags"><span class="card-tag" data-i18n="filter.caseStudy">Case Study</span><span class="card-tag" data-i18n="filter.brandVisual">Brand &amp; Visuals</span></div>
-              <div class="card-description" data-i18n="card.elite.desc">A 14-screen onboarding and payoff flow designed to feel like a conversation, making a complex AI job-matching experience clearer and more trustworthy.</div>
-              <div class="card-company">Elite Global AI</div>
-            </div>
-          </a>
 
-          <a class="project-card" href="work/pendax.html" target="_self" rel="noopener noreferrer" data-category="case-study brand-visual">
-            <div class="card-thumbnail"><img src="assets/images/pendax.jpg" alt="Making Crypto-to-Naira Transfers Feel as Safe as Banking by Pendax" loading="lazy"></div>
-            <div class="card-info">
-              <div class="card-title" data-i18n="card.pendax.title">Making Crypto-to-Naira Transfers Feel as Safe as Banking</div>
-              <div class="card-tags"><span class="card-tag" data-i18n="filter.caseStudy">Case Study</span><span class="card-tag" data-i18n="filter.brandVisual">Brand &amp; Visuals</span></div>
-              <div class="card-description" data-i18n="card.pendax.desc">A mobile-first fintech flow that makes crypto-to-bank transfers feel familiar, secure, and easy to understand for everyday users.</div>
-              <div class="card-company">Pendax</div>
-            </div>
-          </a>
 
           <a class="project-card" href="work/cosmic-gunner.html" target="_self" rel="noopener noreferrer" data-category="side-quests vibe-coded case-study">
             <div class="card-thumbnail"><img src="assets/images/cosmic-gunner.jpg" alt="A Game UI Built to Stay Readable at Full Throttle by Cosmic Gunner" loading="lazy"></div>
