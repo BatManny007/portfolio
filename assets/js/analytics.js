@@ -3,7 +3,9 @@
    The key is public by design (it can only send events, not read them). */
 (function () {
   var POSTHOG_KEY = 'phc_CT58znqp9xf6tCfXvhACkf6sB4VKmi3x53NMsZKPo4ob';
-  var POSTHOG_HOST = 'https://us.i.posthog.com'; // EU projects: https://eu.i.posthog.com
+  // Requests go through this site's own domain (see the rewrites in vercel.json),
+  // so ad and tracker blockers don't drop them. /r/static/* serves PostHog's script.
+  var POSTHOG_HOST = location.origin + '/r';
 
   var host = location.hostname;
   var isLocal = location.protocol === 'file:' || host === 'localhost' || host === '127.0.0.1' || host.endsWith('.local');
@@ -29,6 +31,7 @@
 
   posthog.init(POSTHOG_KEY, {
     api_host: POSTHOG_HOST,
+    ui_host: 'https://us.posthog.com',
     person_profiles: 'identified_only',
     capture_pageview: true,
     capture_pageleave: true,
