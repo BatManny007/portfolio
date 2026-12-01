@@ -17,7 +17,7 @@
     },
     {
       "source": "/work/razor-wallet",
-      "destination": "/work/razor-multichain-home",
+      "destination": "/work/razor-multichain-home.html",
       "permanent": true
     }
   ]
