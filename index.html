@@ -480,6 +480,65 @@
     .social-icons a:hover { opacity: 1; color: var(--cyan); }
     .social-icons svg { width: 22px; height: 22px; fill: currentColor; }
 
+    /* Featured case study in the hero */
+    .hero-featured {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+      max-width: 580px;
+      padding: 12px 20px 12px 12px;
+      background: rgba(10, 10, 10, 0.94);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 0.25s ease, transform 0.25s ease, opacity 0.6s ease;
+    }
+    .hero-featured:hover { border-color: rgba(84,218,255,0.6); }
+    .hero-featured:focus-visible { outline: 2px solid rgba(84,218,255,0.9); outline-offset: 2px; }
+    .hero-featured-thumb { aspect-ratio: 16 / 10; overflow: hidden; background: #141414; }
+    .hero-featured-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .hero-featured:hover .hero-featured-thumb img { transform: scale(1.04); }
+    .hero-featured-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .hero-featured-eyebrow {
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .hero-featured-title {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(16px, 1.4vw, 20px); font-weight: 600; line-height: 1.25; color: var(--white);
+    }
+    .hero-featured-result {
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.74);
+    }
+
+    @media (min-width: 769px) and (max-height: 820px) {
+      .hero-left { padding-top: 24px; padding-bottom: 24px; gap: 24px; }
+      .hero-headline { font-size: clamp(28px, 3.2vw, 44px); }
+      .hero-actions { gap: 16px; }
+      .hero-featured { grid-template-columns: 128px minmax(0, 1fr); padding: 10px 16px 10px 10px; }
+      .hero-buttons .cta-btn { padding: 12px 20px; }
+    }
+
+    /* Result line and read link on cards */
+    .card-result {
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 15px; font-weight: 600; line-height: 1.45;
+      color: var(--white);
+      max-width: 52ch;
+    }
+    .card-cta {
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+      color: var(--cyan);
+      display: inline-flex; gap: 6px; align-items: center;
+    }
+    .card-cta span[aria-hidden] { transition: transform 0.2s ease; }
+    .project-card:hover .card-cta span[aria-hidden],
+    .hero-featured:hover .card-cta span[aria-hidden] { transform: translateX(3px); }
+
     /* Right column — Batman */
     .hero-right {
       display: flex;
@@ -1295,6 +1354,16 @@
 
       .hero-headline { font-size: clamp(28px, 7vw, 42px); }
 
+      .hero-featured {
+        grid-template-columns: 96px minmax(0, 1fr);
+        gap: 14px;
+        width: 100%;
+        text-align: left;
+        padding: 10px 14px 10px 10px;
+      }
+      .hero-featured-result { display: none; }
+      .card-result { font-size: 14px; }
+
       .cta-btn { font-size: 16px; }
 
       .section { padding: 80px 24px; }
@@ -1630,40 +1699,23 @@
         </div>
 
         <div class="hero-actions">
-          <div class="hero-buttons">
-            <a href="#work" class="cta-btn reveal-after" data-i18n="hero.btn.work">View Work</a>
-            <a href="#contact" class="cta-btn cta-btn--ghost reveal-after" data-i18n="hero.btn.contact">Send the Bat-Signal</a>
-          </div>
 
-          <div class="social-icons reveal-after">
-            <!-- X (Twitter) -->
-            <a href="https://x.com/BatMannyXBT" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.4L1 2h6.4l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/>
-              </svg>
-            </a>
-            <!-- Dribbble -->
-            <a href="https://dribbble.com/mannyel_osadolor" aria-label="Dribbble" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                <path fill-rule="evenodd" d="M8 0C3.584 0 0 3.584 0 8s3.584 8 8 8c4.408 0 8-3.584 8-8s-3.592-8-8-8m5.284 3.688a6.8 6.8 0 0 1 1.545 4.251c-.226-.043-2.482-.503-4.755-.217-.052-.112-.096-.234-.148-.355-.139-.33-.295-.668-.451-.99 2.516-1.023 3.662-2.498 3.81-2.69zM8 1.18c1.735 0 3.323.65 4.53 1.718-.122.174-1.155 1.553-3.584 2.464-1.12-2.056-2.36-3.74-2.551-4A7 7 0 0 1 8 1.18m-2.907.642A43 43 0 0 1 7.627 5.77c-3.193.85-6.013.833-6.317.833a6.87 6.87 0 0 1 3.783-4.78zM1.163 8.01V7.8c.295.01 3.61.053 7.02-.971.199.381.381.772.555 1.162l-.27.078c-3.522 1.137-5.396 4.243-5.553 4.504a6.82 6.82 0 0 1-1.752-4.564zM8 14.837a6.8 6.8 0 0 1-4.19-1.44c.12-.252 1.509-2.924 5.361-4.269.018-.009.026-.009.044-.017a28.3 28.3 0 0 1 1.457 5.18A6.7 6.7 0 0 1 8 14.837m3.81-1.171c-.07-.417-.435-2.412-1.328-4.868 2.143-.338 4.017.217 4.251.295a6.77 6.77 0 0 1-2.924 4.573z"/>
-              </svg>
-            </a>
-            <!-- LinkedIn -->
-            <a href="https://www.linkedin.com/in/manny-osadolor/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-              </svg>
-            </a>
-            <!-- GitHub -->
-            <a href="https://github.com/BatManny007?tab=projects" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-              </svg>
-            </a>
+          <a class="hero-featured reveal-after" id="hero-featured" href="work/euphoria.html">
+            <div class="hero-featured-thumb"><img src="assets/images/euphoria-tap-traders.jpg" alt="" width="160" height="100"></div>
+            <div class="hero-featured-info">
+              <span class="hero-featured-eyebrow" data-i18n="hero.featured.eyebrow">Featured case study</span>
+              <span class="hero-featured-title" data-i18n="card.euphoria.title">Trade First, Sign Up Last</span>
+              <span class="hero-featured-result" data-i18n="card.euphoria.result">Pitched to Euphoria's co-founder and shared with the team. Euphoria then launched Demo Trading.</span>
+              <span class="card-cta"><span data-i18n="card.read">Read case study</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <div class="hero-buttons">
+            <a href="#work" class="cta-btn reveal-after" data-i18n="hero.btn.work">View All Work</a>
+            <a href="#contact" class="cta-btn cta-btn--ghost reveal-after" data-i18n="hero.btn.contact">Send the Bat-Signal</a>
           </div>
         </div>
       </div>
-
       <!-- Right — Batman -->
       <div class="hero-right">
         <div id="batman-svg-wrap" class="reveal from-right">
@@ -1730,39 +1782,39 @@
              attribute drives the filter tabs (space-separated categories).
              Archived (not shown): razor-dao, unity-core, white-dogs, pendax, elite-global. -->
         <div class="project-grid" id="project-grid">
-
-          <a class="project-card" href="work/grey.html" target="_self" rel="noopener noreferrer" data-category="case-study side-quests">
-            <div class="card-thumbnail"><img src="assets/images/grey.jpg" alt="One Question That Made Sending Crypto Feel Easier by Grey (self-initiated)" loading="lazy"></div>
-            <div class="card-info">
-              <div class="card-title" data-i18n="card.grey.title">One Question That Made Sending Crypto Feel Easier</div>
-              <div class="card-tags"><span class="card-tag" data-i18n="filter.caseStudy">Case Study</span><span class="card-tag" data-i18n="filter.sideQuests">Side Quests</span></div>
-              <div class="card-description" data-i18n="card.grey.desc">A self-initiated redesign of Grey's send flow, A/B tested with 11 crypto senders: 9 of 11 found it easier when the app asks where the money is going first.</div>
-              <div class="card-company">Grey (self-initiated)</div>
-            </div>
-          </a>
-
-          <a class="project-card" href="work/euphoria.html" target="_self" rel="noopener noreferrer" data-category="case-study">
-            <div class="card-thumbnail"><img src="assets/images/euphoria-tap-traders.jpg" alt="Trade First, Sign Up Last by Euphoria (self-initiated)" loading="lazy"></div>
-            <div class="card-info">
-              <div class="card-title" data-i18n="card.euphoria.title">Trade First, Sign Up Last</div>
-              <div class="card-tags"><span class="card-tag" data-i18n="filter.caseStudy">Case Study</span></div>
-              <div class="card-description" data-i18n="card.euphoria.desc">A self-initiated onboarding concept for Euphoria: first-time users make a Tap Trade with virtual money, see a win or a loss explained, and only then create an account. Pitched to Euphoria's co-founder, who shared it with the team. Euphoria has since launched Demo Trading.</div>
-              <div class="card-company">Euphoria (self-initiated)</div>
-            </div>
-          </a>
-
           <a class="project-card" href="work/razor-multichain-home.html" target="_self" rel="noopener noreferrer" data-category="case-study">
             <div class="card-thumbnail"><img src="assets/images/razor-multichain-home-thumb.jpg" alt="Razor Wallet's redesigned multi-chain home: all networks, a network picker with a donut chart, and three networks selected" loading="lazy"></div>
             <div class="card-info">
               <div class="card-title" data-i18n="card.razorhome.title">Every Chain, Your Choice</div>
               <div class="card-tags"><span class="card-tag" data-i18n="filter.caseStudy">Case Study</span></div>
+              <div class="card-result" data-i18n="card.razorhome.result">Rated easier, 6.8 vs 5.7 out of 7, by 20 testers</div>
               <div class="card-description" data-i18n="card.razorhome.desc">A multi-select network switcher for Razor Wallet's multi-chain home, A/B tested against the shipped app with 20 people: rated far easier (6.8 vs 5.7 out of 7) and chosen by 14 of 17 with a preference. Shipping with one fix from testing.</div>
               <div class="card-company">Razor Wallet</div>
+              <span class="card-cta"><span data-i18n="card.read">Read case study</span> <span aria-hidden="true">→</span></span>
             </div>
           </a>
-
-
-
+          <a class="project-card" href="work/euphoria.html" target="_self" rel="noopener noreferrer" data-category="case-study">
+            <div class="card-thumbnail"><img src="assets/images/euphoria-tap-traders.jpg" alt="Trade First, Sign Up Last by Euphoria (self-initiated)" loading="lazy"></div>
+            <div class="card-info">
+              <div class="card-title" data-i18n="card.euphoria.title">Trade First, Sign Up Last</div>
+              <div class="card-tags"><span class="card-tag" data-i18n="filter.caseStudy">Case Study</span></div>
+              <div class="card-result" data-i18n="card.euphoria.result">Pitched to Euphoria's co-founder and shared with the team. Euphoria then launched Demo Trading.</div>
+              <div class="card-description" data-i18n="card.euphoria.desc">A self-initiated onboarding concept for Euphoria: first-time users make a Tap Trade with virtual money, see a win or a loss explained, and only then create an account.</div>
+              <div class="card-company">Euphoria (self-initiated)</div>
+              <span class="card-cta"><span data-i18n="card.read">Read case study</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="project-card" href="work/grey.html" target="_self" rel="noopener noreferrer" data-category="case-study side-quests">
+            <div class="card-thumbnail"><img src="assets/images/grey.jpg" alt="One Question That Made Sending Crypto Feel Easier by Grey (self-initiated)" loading="lazy"></div>
+            <div class="card-info">
+              <div class="card-title" data-i18n="card.grey.title">One Question That Made Sending Crypto Feel Easier</div>
+              <div class="card-tags"><span class="card-tag" data-i18n="filter.caseStudy">Case Study</span><span class="card-tag" data-i18n="filter.sideQuests">Side Quests</span></div>
+              <div class="card-result" data-i18n="card.grey.result">9 of 11 testers found it easier</div>
+              <div class="card-description" data-i18n="card.grey.desc">A self-initiated redesign of Grey's send flow, A/B tested with 11 crypto senders: 9 of 11 found it easier when the app asks where the money is going first.</div>
+              <div class="card-company">Grey (self-initiated)</div>
+              <span class="card-cta"><span data-i18n="card.read">Read case study</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
           <a class="project-card" href="work/cosmic-gunner.html" target="_self" rel="noopener noreferrer" data-category="side-quests vibe-coded case-study">
             <div class="card-thumbnail"><img src="assets/images/cosmic-gunner.jpg" alt="A Game UI Built to Stay Readable at Full Throttle by Cosmic Gunner" loading="lazy"></div>
             <div class="card-info">
@@ -1770,9 +1822,9 @@
               <div class="card-tags"><span class="card-tag" data-i18n="filter.sideQuests">Side Quests</span><span class="card-tag" data-i18n="filter.vibeCoded">Vibe-Coded</span><span class="card-tag" data-i18n="filter.caseStudy">Case Study</span></div>
               <div class="card-description" data-i18n="card.cosmic.desc">A game UI case study focused on onboarding, scoring, and a lighter interface that stays readable and responsive while the action is moving.</div>
               <div class="card-company">Cosmic Gunner</div>
+              <span class="card-cta"><span data-i18n="card.read">Read case study</span> <span aria-hidden="true">→</span></span>
             </div>
           </a>
-
           <div class="empty-state" id="empty-state">
             <p data-i18n="filter.empty">NO PROJECTS IN THIS CATEGORY YET</p>
           </div>
@@ -1945,154 +1997,6 @@
       </div><!-- /.work-inner -->
 
     </section>
-
-    <!-- ── WORK BATMAN — eye lasers: aim at the cursor, lock, fire (dodgeable) ── -->
-    <script>
-    (function() {
-      const section = document.getElementById('work');
-      const wrap    = document.getElementById('batman-beyond-wrap');
-      if (!section || !wrap) return;
-      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-      const eyes = [wrap.querySelector('#left-eye'), wrap.querySelector('#right-eye')];
-      if (!eyes[0] || !eyes[1]) return;
-
-      const LASER    = '#ffffff';      // beam + reticle colour
-      const AIM_MS   = 900;            // reticle chases the cursor and closes in
-      const LOCK_MS  = 350;            // reticle freezes and blinks — last chance to dodge
-      const SHOOT_MS = 140;            // time for a beam to travel from eye to target
-      const BURST_MS = [1000, 1600];   // how long each shot lasts
-      const PAUSE_MS = [1200, 2200];   // gap between shots
-      const AIM_LAG  = 0.18;           // how tightly the reticle follows while aiming (0–1)
-      const SWEEP    = 0.03;           // how fast the beam drags toward the cursor while firing
-      const HIT_PX   = 16;             // beam end this close to the cursor counts as a hit
-
-      const NS = 'http://www.w3.org/2000/svg';
-      const layer = document.createElementNS(NS, 'svg');
-      layer.setAttribute('aria-hidden', 'true');
-      layer.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:90;';
-      layer.innerHTML =
-        '<defs><filter id="laser-glow" x="-50%" y="-50%" width="200%" height="200%">' +
-        '<feGaussianBlur stdDeviation="3"/></filter></defs>' +
-        // Reticle
-        '<g class="lz-reticle" opacity="0" style="transition:opacity .12s ease">' +
-          '<circle class="lz-ring" r="24" fill="none" stroke="' + LASER + '" stroke-width="1.5" stroke-dasharray="10 6"/>' +
-          '<g class="lz-ticks" stroke="' + LASER + '" stroke-width="1.5" stroke-linecap="round">' +
-            '<line x1="0" y1="-34" x2="0" y2="-26"/><line x1="0" y1="26" x2="0" y2="34"/>' +
-            '<line x1="-34" y1="0" x2="-26" y2="0"/><line x1="26" y1="0" x2="34" y2="0"/>' +
-          '</g>' +
-          '<circle r="1.5" fill="' + LASER + '"/>' +
-        '</g>' +
-        // Beams
-        '<g class="lz-beams" opacity="0" style="transition:opacity .08s ease">' +
-          '<g filter="url(#laser-glow)" opacity="0.6">' +
-            '<line class="lz-glow" stroke="' + LASER + '" stroke-width="6" stroke-linecap="round"/>' +
-            '<line class="lz-glow" stroke="' + LASER + '" stroke-width="6" stroke-linecap="round"/>' +
-            '<circle class="lz-hit" r="9" fill="' + LASER + '"/>' +
-          '</g>' +
-          '<line class="lz-core" stroke="' + LASER + '" stroke-width="1.5" stroke-linecap="round"/>' +
-          '<line class="lz-core" stroke="' + LASER + '" stroke-width="1.5" stroke-linecap="round"/>' +
-          '<circle class="lz-hit-core" r="2.5" fill="#fff"/>' +
-        '</g>';
-      document.body.appendChild(layer);
-
-      const reticle = layer.querySelector('.lz-reticle');
-      const ring    = layer.querySelector('.lz-ring');
-      const ticks   = layer.querySelector('.lz-ticks');
-      const beams   = layer.querySelector('.lz-beams');
-      const glows   = layer.querySelectorAll('.lz-glow');
-      const cores   = layer.querySelectorAll('.lz-core');
-      const hit     = layer.querySelector('.lz-hit');
-      const hitCore = layer.querySelector('.lz-hit-core');
-
-      let mx = 0, my = 0, inside = false;
-      let phase = 'idle', phaseAt = 0, phaseEnd = 0;
-      let tx = 0, ty = 0; // where the reticle / beam is pointed
-
-      function rand(range) { return range[0] + Math.random() * (range[1] - range[0]); }
-
-      document.addEventListener('mousemove', function(e) {
-        mx = e.clientX; my = e.clientY;
-        const r = section.getBoundingClientRect();
-        inside = mx >= r.left && mx <= r.right && my >= r.top && my <= r.bottom;
-      }, { passive: true });
-      document.addEventListener('mouseleave', function() { inside = false; });
-
-      // Centre of each eye in screen space (includes the head-tracker rotation)
-      function eyePoint(eye) {
-        const b = eye.getBBox();
-        const m = eye.getScreenCTM();
-        return new DOMPoint(b.x + b.width / 2, b.y + b.height / 2).matrixTransform(m);
-      }
-
-      function set(el, x1, y1, x2, y2) {
-        el.setAttribute('x1', x1); el.setAttribute('y1', y1);
-        el.setAttribute('x2', x2); el.setAttribute('y2', y2);
-      }
-
-      function go(next, now, duration) {
-        phase = next; phaseAt = now; phaseEnd = now + duration;
-        reticle.setAttribute('opacity', next === 'aim' || next === 'lock' ? 1 : 0);
-        beams.setAttribute('opacity', next === 'fire' ? 1 : 0);
-        if (next === 'aim') { tx = mx; ty = my; }
-      }
-
-      function frame(now) {
-        const active = inside && wrap.offsetParent !== null;
-
-        if (!active) {
-          if (phase !== 'idle') go('idle', now, 0);
-          phaseEnd = now + rand([250, 600]); // first aim shortly after entering
-        } else if (now >= phaseEnd) {
-          if (phase === 'idle')      go('aim',  now, AIM_MS);
-          else if (phase === 'aim')  go('lock', now, LOCK_MS);
-          else if (phase === 'lock') go('fire', now, rand(BURST_MS));
-          else                       go('idle', now, rand(PAUSE_MS));
-        }
-
-        if (phase === 'aim') {
-          // Chase the cursor while the ring tightens and spins
-          tx += (mx - tx) * AIM_LAG;
-          ty += (my - ty) * AIM_LAG;
-          const t = (now - phaseAt) / AIM_MS;
-          const s = 1.6 - 0.6 * (1 - (1 - t) * (1 - t));
-          reticle.setAttribute('transform', 'translate(' + tx + ',' + ty + ') scale(' + s + ')');
-          ring.setAttribute('transform', 'rotate(' + (t * 180) + ')');
-          ticks.setAttribute('opacity', 1);
-        } else if (phase === 'lock') {
-          // Frozen on target — blink to warn
-          reticle.setAttribute('transform', 'translate(' + tx + ',' + ty + ') scale(0.85)');
-          ring.removeAttribute('transform');
-          ticks.setAttribute('opacity', Math.floor((now - phaseAt) / 70) % 2 ? 0.2 : 1);
-        } else if (phase === 'fire') {
-          // Beam lands on the locked spot, then slowly drags toward the cursor
-          tx += (mx - tx) * SWEEP;
-          ty += (my - ty) * SWEEP;
-          const t = Math.min((now - phaseAt) / SHOOT_MS, 1);
-          const reach = 1 - (1 - t) * (1 - t); // ease-out
-          eyes.forEach(function(eye, i) {
-            const p = eyePoint(eye);
-            const x2 = p.x + (tx - p.x) * reach;
-            const y2 = p.y + (ty - p.y) * reach;
-            set(glows[i], p.x, p.y, x2, y2);
-            set(cores[i], p.x, p.y, x2, y2);
-          });
-          const flicker = 0.93 + Math.random() * 0.07;
-          const tagged  = Math.hypot(mx - tx, my - ty) < HIT_PX;
-          cores.forEach(function(c) { c.setAttribute('opacity', flicker); });
-          [hit, hitCore].forEach(function(c) {
-            c.setAttribute('cx', tx); c.setAttribute('cy', ty);
-            c.setAttribute('opacity', t === 1 ? flicker : 0);
-          });
-          // Bigger flare when the beam is actually on the cursor
-          hit.setAttribute('r', (tagged ? 16 : 8) + Math.random() * 2);
-        }
-        requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    })();
-    </script>
 
     <!-- ── ABOUT SECTION ── -->
     <section id="about" class="section section-transition">
@@ -2514,9 +2418,9 @@
       const sub       = document.getElementById('hero-sub');
       const stat      = document.getElementById('hero-stat');
       const buttons   = Array.from(document.querySelectorAll('.hero-buttons .cta-btn'));
-      const socials   = document.querySelector('.social-icons');
+      const featured  = document.getElementById('hero-featured');
       const words     = splitWords(headline);
-      const tail      = [sub, stat, ...buttons, socials].filter(Boolean);
+      const tail      = [sub, stat, featured, ...buttons].filter(Boolean);
 
       // Batman slides in immediately (CSS-driven)
       batmanEl.classList.add('in');

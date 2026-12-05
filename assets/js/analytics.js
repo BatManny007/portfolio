@@ -48,7 +48,7 @@
     if (caseStudy) {
       posthog.capture('case_study_clicked', {
         project: caseStudy[1],
-        source: a.classList.contains('project-card') ? 'project_grid' : 'link'
+        source: a.classList.contains('project-card') ? 'project_grid' : a.classList.contains('hero-featured') ? 'hero_featured' : 'link'
       });
       return;
     }
