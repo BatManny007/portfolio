@@ -1,7 +1,7 @@
 ---
 title: I couldn't find my card number in Grey, so I tested it with 20 people
 date: 2026-11-09
-summary: A findability test of Grey's Cards screen. Everyone found their card details, but only 14% went straight to Details. More than half tapped the card itself, which does nothing.
+summary: A findability test of Grey's Cards screen. All 20 people who finished found their card details, but only 14% went straight to Details. More than half tapped the card itself, which does nothing.
 kicker: A follow-up to my Grey send-flow case study
 tags: Grey, Research
 image: ../assets/images/grey-card-details-02-first-taps.jpg
@@ -13,7 +13,7 @@ thumbnail: ../assets/images/grey-card-details.jpg
   <div class="meta-card"><span class="meta-label">Role</span><div class="meta-value">Solo: research, prototype, test platform and analysis</div></div>
   <div class="meta-card"><span class="meta-label">When</span><div class="meta-value">Plan committed 7 November 2026, sessions 7 to 8 November 2026</div></div>
   <div class="meta-card"><span class="meta-label">Method</span><div class="meta-value">Unmoderated first-click and findability test on a copy of the Cards screen, 20 finished sessions</div></div>
-  <div class="meta-card"><span class="meta-label">Headline result</span><div class="meta-value">Everyone found their card details, but only 14% tapped Details first. 55% tapped the card itself, which does nothing</div></div>
+  <div class="meta-card"><span class="meta-label">Headline result</span><div class="meta-value">All 20 people who finished found their card details, but only 14% tapped Details first. 55% tapped the card itself, which does nothing</div></div>
 </div>
 
 <p class="disclaimer">This is self-initiated research for my portfolio. I am not affiliated with Grey, and Grey did not commission or review this work. The screen tested is my copy of Grey's Cards screen, built from screenshots of the live app.</p>
@@ -48,11 +48,11 @@ I also set a condition that would prove my initial suspicion wrong: if at least 
 
 I wanted the research to have room to disagree with me.
 
-## Everyone got there. Almost nobody went straight there.
+## Everyone who finished got there. Almost nobody went straight there.
 
-All 20 participants eventually found their card details. That's the good news.
+All 20 people who finished found their card details. That's the good news.
 
-26 people opened the test. 25 reached the Cards screen, 22 tapped something there, and 20 finished the task. That's why the numbers below don't all share the same total.
+26 people opened the test. 25 reached the Cards screen, 22 tapped something there, and 20 finished the task. That's why the numbers below don't all share the same total. Five people reached the screen but didn't finish, so I can't say whether they'd have found them.
 
 The interesting part was how they got there.
 
@@ -69,9 +69,13 @@ And across the sessions, 16 of 25 participants tapped the card at some point.
   <div class="stat"><span class="stat-label">Median wrong taps</span><span class="stat-value">4</span><span class="stat-note">before reaching Details, range 0 to 39</span></div>
 </div>
 
+Average ease was 5.4 out of 7, just under the bar I'd set. With only 14% tapping Details first, neither condition for proving me wrong was met.
+
+The ratings were also kinder than the behaviour. Two people took over 100 seconds and made at least 18 wrong taps, then still rated it 7 out of 7.
+
 The pattern was hard to ignore: people weren't necessarily struggling to understand the screen. They were interacting with it in ways the interface didn't support.
 
-So it wasn't just me. More importantly, the problem wasn't that people couldn't find their details. It was that the interface wasn't meeting their expectations.
+So it wasn't just me. More importantly, the problem wasn't that people who finished couldn't find their details. It was that the interface wasn't meeting their expectations.
 
 One participant summed up the experience rather well:
 
