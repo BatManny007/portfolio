@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cosmic Gunner — Case Study</title>
+  <title>Cosmic Gunner: Case Study</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="../assets/js/analytics.js"></script>
   <script src="../assets/js/i18n.js"></script>
@@ -200,7 +200,6 @@
       height: auto;
       aspect-ratio: auto;
       object-fit: contain;
-      border-radius: 0;
       display: block;
     }
 
@@ -365,6 +364,42 @@
       font-size: 0.95rem;
     }
 
+    /* ─── Phone screens, always whole and inside the panel ─── */
+    .stage {
+      display: grid;
+      gap: clamp(14px, 3vw, 44px);
+      justify-content: center;
+      align-items: start;
+      padding: clamp(20px, 5vw, 64px);
+      border-radius: 26px;
+      background: #14151d;
+    }
+    .stage.two { grid-template-columns: repeat(2, minmax(0, 290px)); }
+    .stage.three { grid-template-columns: repeat(3, minmax(0, 270px)); align-items: center; }
+    .stage.four { grid-template-columns: repeat(4, minmax(0, 250px)); gap: clamp(14px, 2vw, 26px); padding: clamp(20px, 3.4vw, 44px); }
+    .stage.glow { background: linear-gradient(150deg, #8d7bff 0%, #6957f5 45%, #ff7a5c 120%); }
+    .stage img {
+      width: 100%;
+      height: auto;
+      border-radius: 11% / 5.1%;
+      outline: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.38);
+    }
+    .stage .shot:first-child img { border-radius: 8% / 4.5%; }
+    .shot-label {
+      display: block;
+      margin-bottom: 14px;
+      text-align: center;
+      font-family: Orbitron, monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .section > p, .section > .list { max-width: 68ch; }
+    .section > .list + p { margin-top: 20px; }
+    .section > .case-figure, .section > .jump { margin-top: 32px; }
+
     .stat,
     .note,
     .step {
@@ -463,7 +498,9 @@
       .page { width: min(var(--content), calc(100% - 22px)); }
       .section { margin-top: 40px; padding: 28px 0 0; }
       .topbar { padding-top: 14px; }
-      .hero-banner img { width: 100%; height: auto; }
+      .stage.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stage { border-radius: 18px; }
+      .stage.three { gap: 10px; padding: 24px 14px; }
       h1 { font-size: clamp(28px, 7vw, 42px); }
       .lede { font-size: 1rem; }
     }
@@ -492,30 +529,32 @@
     <section class="hero" id="top">
       <div class="eyebrow" data-i18n="cosmic.eyebrow">Case Study · Cosmic Gunner</div>
       <div class="hero-banner">
-        <img src="../assets/images/cosmic-gunner-header.jpg" alt="Cosmic Gunner header image" fetchpriority="high" decoding="async" />
+        <div class="stage three glow">
+          <img src="../assets/images/cosmic-gunner-v2-play.png" alt="A run in progress: three lives, 48 kills and 72.4 seconds survived in small chips above the swarm and the ship" width="750" height="1624" fetchpriority="high" decoding="async" />
+          <img src="../assets/images/cosmic-gunner-v2-home.png" alt="Home screen: best score 1240, the Comet ship on a violet card with its stats, an amber Play button and How to play" width="750" height="1624" fetchpriority="high" decoding="async" />
+          <img src="../assets/images/cosmic-gunner-v2-over.png" alt="Game over: score 1240, with kills 48, time 1m 12s and best score 1240 on coloured cards, and an amber Play again button" width="750" height="1624" fetchpriority="high" decoding="async" />
+        </div>
       </div>
       <div class="hero-copy">
-        <h1 data-i18n="cosmic.title">Cosmic Gunner UI/UX<br>Portfolio Case Study</h1>
-        <p class="lede" data-i18n="cosmic.lede">
-          Cosmic Gunner is a mobile-first arcade shooter built for quick sessions and readable gameplay. The project focused on making the game easy to understand in the first few seconds, easy to read while playing, and satisfying enough that players would want to try again immediately after a run ends.
-        </p>
+        <h1 data-i18n="cosmic.title">A Game UI Built to Stay Readable at Full Throttle</h1>
+        <p class="lede" data-i18n="cosmic.lede">Cosmic Gunner is an infinite top-down shooter I designed and built myself. This is the redesign: one thing to look at on every screen, colour that lives in cards instead of the background, and one amber button that always means go.</p>
 
         <div class="hero-meta">
           <div class="meta-card">
-            <span class="meta-label" data-i18n="cosmic.meta.product">Project</span>
-            <div class="meta-value" data-i18n="cosmic.meta.productValue">Cosmic Gunner, a mobile-first arcade shooter</div>
-          </div>
-          <div class="meta-card">
             <span class="meta-label" data-i18n="cosmic.meta.role">Role</span>
-            <div class="meta-value" data-i18n="cosmic.meta.roleValue">UI/UX design, product thinking, and frontend implementation</div>
+            <div class="meta-value" data-i18n="cosmic.meta.roleValue">UI/UX design, product thinking, characters and frontend, solo</div>
           </div>
           <div class="meta-card">
             <span class="meta-label" data-i18n="cosmic.meta.platform">Platform</span>
             <div class="meta-value" data-i18n="cosmic.meta.platformValue">Mobile first, with desktop support</div>
           </div>
           <div class="meta-card">
-            <span class="meta-label" data-i18n="cosmic.meta.focus">Focus</span>
-            <div class="meta-value" data-i18n="cosmic.meta.focusValue">Clarity, fairness, readability, and replayability</div>
+            <span class="meta-label" data-i18n="cosmic.meta.status">Status</span>
+            <div class="meta-value" data-i18n="cosmic.meta.statusValue">Live and playable in the browser</div>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label" data-i18n="cosmic.meta.testing">Testing</span>
+            <div class="meta-value" data-i18n="cosmic.meta.testingValue">32 people on the first version. The redesign hasn't been tested yet.</div>
           </div>
         </div>
 
@@ -526,147 +565,115 @@
       </div>
     </section>
 
-    <section class="section" id="overview">
-      <h2 data-i18n="cosmic.overview.title">Overview</h2>
-      <p data-i18n="cosmic.overview.p1">
-        Cosmic Gunner started as a playable game prototype and evolved into a more polished player experience.
-      </p>
-      <p data-i18n="cosmic.overview.p2">
-        The main design goal was simple: make the game easy to understand in the first few seconds, easy to read while playing, and satisfying enough that players would want to try again immediately after a run ends.
-      </p>
-    </section>
-
-    <section class="section" id="problem">
-      <h2 data-i18n="cosmic.problem.title">The Problem</h2>
-      <p data-i18n="cosmic.problem.p1">
-        The core mechanics were fun, but the experience had a few issues that made the game feel harder than it should have been:
-      </p>
+    <section class="section" id="start">
+      <h2 data-i18n="cosmic.start.title">Where it started</h2>
+      <p data-i18n="cosmic.start.p1">The shooting was fun from the start. Everything around it was harder than it needed to be:</p>
       <ul class="list">
-        <li data-i18n="cosmic.problem.li1">New players were not always sure how to start or what the controls were.</li>
-        <li data-i18n="cosmic.problem.li2">The original score-focused system did not reflect the full experience of surviving a run.</li>
-        <li data-i18n="cosmic.problem.li3">The interface needed to stay readable while the action was moving quickly.</li>
-        <li data-i18n="cosmic.problem.li4">Mobile players needed a layout that felt native, not squeezed inside a framed desktop-style layout.</li>
-        <li data-i18n="cosmic.problem.li5">The game needed stronger feedback around progress, danger, and failure.</li>
+        <li data-i18n="cosmic.start.li1">New players weren't always sure how to start or what the controls were.</li>
+        <li data-i18n="cosmic.start.li2">A high score on its own made a run feel like a number chase, not survival.</li>
+        <li data-i18n="cosmic.start.li3">The interface had to stay readable while the action was moving quickly.</li>
+      </ul>
+      <p data-i18n="cosmic.start.p2">I tested the first version with 32 people, most of them with little gaming experience. A short tutorial made the difference: once it was in place, 70% of first-time testers understood the game straight away, and testers were more willing to play again.</p>
+      <p data-i18n="cosmic.start.p3">So people understood the game. The screens still didn't tell them where to look. Buttons were dark pills on a dark background, and on the game over screen Play again looked quieter than the Kills card above it.</p>
+    </section>
+    <section class="section" id="rules">
+      <h2 data-i18n="cosmic.rules.title">Four rules for the redesign</h2>
+      <p data-i18n="cosmic.rules.p1">I gave every screen the same four rules, so each decision after that got easier:</p>
+      <ul class="list">
+        <li data-i18n="cosmic.rules.li1"><strong>One focal point.</strong> Every screen has one thing you see first: a ship, a score or a question.</li>
+        <li data-i18n="cosmic.rules.li2"><strong>Colour lives in cards.</strong> The background stays near black. Violet, coral and mint only appear on cards that carry something worth reading.</li>
+        <li data-i18n="cosmic.rules.li3"><strong>One amber action.</strong> Play, Next, Resume and Play again are all the same amber button. Everything else is glass or plain text.</li>
+        <li data-i18n="cosmic.rules.li4"><strong>Space doubles.</strong> Spacing runs from 2 to 128, so related things sit close and separate things clearly don't.</li>
       </ul>
     </section>
-
-    <section class="section" id="changes">
-      <h2 data-i18n="cosmic.changes.title">What I Changed</h2>
-
-        <div class="change-block">
-        <h3 data-i18n="cosmic.changes.s1.title">1. Onboarding redesign for new players</h3>
-        <p data-i18n="cosmic.changes.s1.p1">
-          I tested the game with 32 participants, most of whom had limited gaming experience. Without a tutorial, new players weren't always sure how to start or what the controls were. So instead of expecting them to work out the controls on their own, I added a short tutorial. Once it was in place, 70% of first-time testers understood the game straight away.
-        </p>
-        <p data-i18n="cosmic.changes.s1.p2">The new onboarding was designed to:</p>
-        <ul class="list">
-          <li data-i18n="cosmic.changes.s1.li1">Teach the basic controls immediately.</li>
-          <li data-i18n="cosmic.changes.s1.li2">Show the player what to do instead of only describing it in text.</li>
-          <li data-i18n="cosmic.changes.s1.li3">Keep the tutorial short so it does not interrupt the fun.</li>
-          <li data-i18n="cosmic.changes.s1.li4">Let experienced players move through it quickly.</li>
-        </ul>
-        <p data-i18n="cosmic.changes.s1.p3">The result was a more welcoming first-time experience and less confusion at the start of the game.</p>
-        <figure class="case-figure">
-          <img src="../assets/images/cosmic-gunner-onboarding-tutorials.jpg" alt="Cosmic Gunner onboarding tutorials" loading="lazy" decoding="async" />
-          <figcaption data-i18n="cosmic.changes.s1.fig">Onboarding tutorials showing the touch controls in a mobile-first layout.</figcaption>
-        </figure>
-      </div>
-
-      <div class="change-block">
-        <h3 data-i18n="cosmic.changes.s2.title">2. Scoring system redesign</h3>
-        <p data-i18n="cosmic.changes.s2.p1">
-          The original high-score-only approach was too narrow. It made the game feel like a number chase instead of a survival experience. That can work for some arcade games, but for this one it did not fully capture what made the gameplay enjoyable.
-        </p>
-        <p data-i18n="cosmic.changes.s2.p2">I changed the measuring system so progress could be felt in more than one way:</p>
-        <ul class="list">
-          <li data-i18n="cosmic.changes.s2.li1"><strong>Time survived</strong> shows endurance and how long the player stayed alive.</li>
-          <li data-i18n="cosmic.changes.s2.li2"><strong>Kills</strong> reward active play and good aim.</li>
-          <li data-i18n="cosmic.changes.s2.li3"><strong>Lives</strong> give a clear sense of risk and remaining safety.</li>
-          <li data-i18n="cosmic.changes.s2.li4"><strong>Enemies / threat pressure</strong> help show how difficult the run is becoming.</li>
-        </ul>
-        <p data-i18n="cosmic.changes.s2.p3">
-          This made the game feel more rewarding because players were not judged by one score alone. They could see progress in survival, combat, and decision-making at the same time. It also made runs feel more dynamic and enjoyable, because the player could understand what they were doing well even before the final result.
-        </p>
-        <figure class="case-figure">
-          <img src="../assets/images/cosmic-gunner-hud.jpg" alt="Cosmic Gunner HUD and scoring system" loading="lazy" decoding="async" />
-          <figcaption data-i18n="cosmic.changes.s2.fig">HUD and scoring system showing lives, kills, and time survived.</figcaption>
-        </figure>
-      </div>
-
-      <div class="change-block">
-        <h3 data-i18n="cosmic.changes.s3.title">3. Mobile-first layout improvements</h3>
-        <p data-i18n="cosmic.changes.s3.p1">
-          The game needed to work properly on smaller screens, especially for portrait mobile play. I adjusted the layout so the playable area stayed open and the interface respected safe areas on devices with notches or home indicators.
-        </p>
-        <p data-i18n="cosmic.changes.s3.p2">
-          This mattered because the game feels better when the screen is dedicated to gameplay instead of being boxed into a decorative frame.
-        </p>
-        <figure class="case-figure">
-          <img src="../assets/images/cosmic-gunner-mobile-first.jpg" alt="Cosmic Gunner mobile-first safe area layout" loading="lazy" decoding="async" />
-          <figcaption data-i18n="cosmic.changes.s3.fig">Gameplay and controls kept within the safe area on mobile.</figcaption>
-        </figure>
-      </div>
-
-      <div class="change-block">
-        <h3 data-i18n="cosmic.changes.s4.title">4. Better feedback and end-of-run flow</h3>
-        <p data-i18n="cosmic.changes.s4.p1">I also improved the way the game communicates success, failure, and next steps:</p>
-        <ul class="list">
-          <li data-i18n="cosmic.changes.s4.li1">Clearer state changes when the player is hit or loses a run.</li>
-          <li data-i18n="cosmic.changes.s4.li2">A game-over summary that gives useful feedback.</li>
-          <li data-i18n="cosmic.changes.s4.li3">A restart flow that makes it easy to jump back into another attempt.</li>
-          <li data-i18n="cosmic.changes.s4.li4">Visual emphasis that helps players understand what happened and why.</li>
-        </ul>
-        <p data-i18n="cosmic.changes.s4.p2">These details matter because they turn a failed run into a learning moment instead of just a dead end.</p>
-        <figure class="case-figure">
-          <img src="../assets/images/cosmic-gunner-game-over.jpg" alt="Cosmic Gunner game over display" loading="lazy" decoding="async" />
-          <figcaption data-i18n="cosmic.changes.s4.fig">Game over screen with the run summary and replay prompt.</figcaption>
-        </figure>
-      </div>
-
-      <div class="change-block">
-        <h3 data-i18n="cosmic.changes.s5.title">5. Audio and settings</h3>
-        <p data-i18n="cosmic.changes.s5.p1">
-          I added audio controls so players could manage their experience more comfortably. This included volume options and persistence so settings stayed consistent between sessions.
-        </p>
-        <p data-i18n="cosmic.changes.s5.p2">
-          That small addition improved usability because players could adjust the game to fit their environment without leaving the play experience.
-        </p>
-        <figure class="case-figure">
-          <img src="../assets/images/cosmic-gunner-audio-settings.jpg" alt="Cosmic Gunner audio and settings screen" loading="lazy" decoding="async" />
-          <figcaption data-i18n="cosmic.changes.s5.fig">Audio and settings controls, kept simple and easy to revisit.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section" id="notes">
-      <h2 data-i18n="cosmic.notes.title">Other Important Things I Noticed</h2>
-      <ul class="list">
-        <li data-i18n="cosmic.notes.li1">The game works better when the UI stays lightweight and does not compete with the action.</li>
-        <li data-i18n="cosmic.notes.li2">Players understand the game faster when mechanics are demonstrated visually.</li>
-        <li data-i18n="cosmic.notes.li3">Mobile users need immediate clarity because there is less room for exploration.</li>
-        <li data-i18n="cosmic.notes.li4">A run feels more satisfying when the summary includes more than one performance measure.</li>
-        <li data-i18n="cosmic.notes.li5">Clear feedback after mistakes makes the game feel more fair and more replayable.</li>
-        <li data-i18n="cosmic.notes.li6">The overall experience is stronger when the first playthrough teaches, rather than overwhelms.</li>
-      </ul>
-    </section>
-
-    <section class="section" id="outcome">
-      <h2 data-i18n="cosmic.outcome.title">Outcome</h2>
-      <p data-i18n="cosmic.outcome.p1">
-        The final experience is easier to understand, easier to play on mobile, and more rewarding to replay. The onboarding helps new users get started faster, the updated scoring system makes progress feel richer, and the interface stays focused on the gameplay instead of distracting from it.
-      </p>
-      <p data-i18n="cosmic.outcome.p2">
-        Testers were also more willing to play again after the changes, which was a good sign that the experience felt clearer and more inviting.
-      </p>
-    </section>
-
-    <section class="section" id="bonus">
-      <h2 data-i18n="cosmic.bonus.title">Bonus</h2>
-      <p data-i18n="cosmic.bonus.p1">The game characters were designed by me.</p>
+    <section class="section" id="ships">
+      <h2 data-i18n="cosmic.ships.title">Pick a ship, then play</h2>
+      <p data-i18n="cosmic.ships.p1">The home screen opens on the ship, not a menu. The card changes colour with each one, so Comet, Titan and Phantom are easy to tell apart before you read a single stat.</p>
+      <p data-i18n="cosmic.ships.p2">Each ship is a trade-off. Titan has 5 lives and the fastest reload but moves slowest. Phantom is the fastest with the longest stealth, and has only 2 lives. Every number comes with a five-step gauge, so you can compare ships without doing the maths.</p>
       <figure class="case-figure">
-        <img src="../assets/images/cosmic-gunner-character-design-sheet.jpg" alt="Cosmic Gunner character design sheet" loading="lazy" decoding="async" />
-        <figcaption data-i18n="cosmic.bonus.fig">Character design sheet used for the game’s cast and enemies.</figcaption>
+        <img src="../assets/images/cosmic-gunner-v2-ships.png" alt="Three ship cards. Comet, violet, balanced all-rounder: speed 290, reload 0.20s, stealth 10s, 3 lives. Titan, mint, armoured and slow: 225, 0.15s, 7s, 5 lives. Phantom, coral, fast and fragile: 350, 0.27s, 15s, 2 lives." width="2176" height="720" loading="lazy" decoding="async" />
+        <figcaption data-i18n="cosmic.ships.fig">The three ships. Same layout, different colour, different trade-off.</figcaption>
       </figure>
+    </section>
+    <section class="section" id="learn">
+      <h2 data-i18n="cosmic.learn.title">Learn it in two slides</h2>
+      <p data-i18n="cosmic.learn.p1">The tutorial is what helped testers in the first version, so I kept it and made it clearer. Two slides, steer and shoot, each with one demo, one short sentence and one button. Skip is always there.</p>
+      <p data-i18n="cosmic.learn.p2">The instructions match the device: thumb and drag on a phone, keys and mouse on a desktop. It shows once, and How to play on the home screen brings it back.</p>
+      <figure class="case-figure">
+        <div class="stage two">
+          <img src="../assets/images/cosmic-gunner-v2-home.png" alt="Home screen: best score 1240, the Comet ship on a violet card with its stats, an amber Play button and How to play" width="750" height="1624" loading="lazy" decoding="async" />
+          <img src="../assets/images/cosmic-gunner-v2-howto.png" alt="How to play, slide 1 of 2: Steer the ship, with an amber Next button and Skip" width="750" height="1624" loading="lazy" decoding="async" />
+        </div>
+        <figcaption data-i18n="cosmic.learn.fig">Home and the first How to play slide. Amber marks the next step on both.</figcaption>
+      </figure>
+    </section>
+    <section class="section" id="play">
+      <h2 data-i18n="cosmic.play.title">Stay out of the way</h2>
+      <p data-i18n="cosmic.play.p1">During a run the ship and the swarm are the focal point, so the HUD shrinks to three small chips: lives, kills and time survived. Colour up there is reserved for lives and for penalties, so when something turns red it means something.</p>
+      <p data-i18n="cosmic.play.p2">Pause dims the game and offers Resume first. Quitting is plain red text, and it asks before it ends your run, because a stray tap shouldn't cost you a good one.</p>
+      <figure class="case-figure">
+        <div class="stage four">
+          <img src="../assets/images/cosmic-gunner-v2-play.png" alt="A run in progress: three lives, 48 kills and 72.4 seconds survived in small chips above the swarm and the ship" width="750" height="1624" loading="lazy" decoding="async" />
+          <img src="../assets/images/cosmic-gunner-v2-paused.png" alt="Paused: an amber Resume button, Audio settings, and Quit game in red text" width="750" height="1624" loading="lazy" decoding="async" />
+          <img src="../assets/images/cosmic-gunner-v2-quit.png" alt="Quit this run? dialog with a red Quit game button and Cancel" width="750" height="1624" loading="lazy" decoding="async" />
+          <img src="../assets/images/cosmic-gunner-v2-settings.png" alt="Audio settings with Music at 34% on a violet card and Shooter FX at 76% on a coral card" width="750" height="1624" loading="lazy" decoding="async" />
+        </div>
+        <figcaption data-i18n="cosmic.play.fig">In play, paused, quitting and audio settings.</figcaption>
+      </figure>
+    </section>
+    <section class="section" id="over">
+      <h2 data-i18n="cosmic.over.title">Make losing worth another run</h2>
+      <p data-i18n="cosmic.over.p1">This is the screen that decides whether someone plays again, so it changed the most. The first version led with time survived, and Play again sat at the bottom in dark grey.</p>
+      <p data-i18n="cosmic.over.p2">Now the score is the one big number, and kills, time and best score each get their own card. The score counts up, the cards pop in one after another, and Play again is the only amber button on the screen.</p>
+      <figure class="case-figure">
+        <div class="stage two">
+          <div class="shot"><span class="shot-label" data-i18n="cosmic.over.before">Before</span>
+            <img src="../assets/images/cosmic-gunner-v1-over.jpg" alt="First version of the game over screen: time survived 14.89s in yellow, a Kills card, and a dark grey Play again button" width="342" height="608" loading="lazy" decoding="async" />
+          </div>
+          <div class="shot"><span class="shot-label" data-i18n="cosmic.over.after">After</span>
+            <img src="../assets/images/cosmic-gunner-v2-over.png" alt="Game over: score 1240, with kills 48, time 1m 12s and best score 1240 on coloured cards, and an amber Play again button" width="750" height="1624" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <figcaption data-i18n="cosmic.over.fig">The same moment in both versions. The button I most want people to press is now the easiest one to find.</figcaption>
+      </figure>
+    </section>
+    <section class="section" id="squadron">
+      <h2 data-i18n="cosmic.squad.title">Bring your friends</h2>
+      <p data-i18n="cosmic.squad.p1">A squadron is a small tournament. You name it, pick how long it runs and share an invite code. Runs are added to the board automatically when they end, so there's nothing to submit.</p>
+      <p data-i18n="cosmic.squad.p2">On the leaderboard your own row is amber, so you find yourself first and then see who you need to beat.</p>
+      <figure class="case-figure">
+        <div class="stage two">
+          <img src="../assets/images/cosmic-gunner-v2-lobby.png" alt="Create a squadron: squadron name, tournament length of 1 day, nickname, and an amber Create squadron button" width="750" height="1624" loading="lazy" decoding="async" />
+          <img src="../assets/images/cosmic-gunner-v2-board.png" alt="Night Raiders leaderboard, ends in 14h 20m, with the player’s own row in amber at rank 2 and an invite code below" width="750" height="1624" loading="lazy" decoding="async" />
+        </div>
+        <figcaption data-i18n="cosmic.squad.fig">Creating a squadron, and the live board.</figcaption>
+      </figure>
+    </section>
+    <section class="section" id="system">
+      <h2 data-i18n="cosmic.system.title">The system underneath</h2>
+      <p data-i18n="cosmic.system.p1">I built the design system from the live game, not the other way round. Colours, type, spacing and motion come from the values in the code, so the Figma file and the game say the same thing: 23 components, 9 screens and 3 flows.</p>
+      <p data-i18n="cosmic.system.p2">Motion follows the same thinking. It's short, rapid taps jump straight to the latest state, and it switches off for people who ask for reduced motion.</p>
+      <figure class="case-figure">
+        <img src="../assets/images/cosmic-gunner-v2-buttons.png" alt="Button styles from the design system: primary amber, secondary glass, quiet text and danger red, each in default, hover, pressed, focus and disabled states" width="1600" height="345" loading="lazy" decoding="async" />
+        <figcaption data-i18n="cosmic.system.fig">Four button styles in every state. Danger only ever appears inside a confirmation.</figcaption>
+      </figure>
+    </section>
+    <section class="section" id="cast">
+      <h2 data-i18n="cosmic.cast.title">The cast</h2>
+      <p data-i18n="cosmic.cast.p1">I drew the ships and the enemies too.</p>
+      <figure class="case-figure">
+        <img src="../assets/images/cosmic-gunner-character-design-sheet.jpg" alt="Character sheet: three player ships and two red enemies" width="1400" height="905" loading="lazy" decoding="async" />
+        <figcaption data-i18n="cosmic.cast.fig">Character sheet for the ships and the swarm.</figcaption>
+      </figure>
+    </section>
+    <section class="section" id="know">
+      <h2 data-i18n="cosmic.know.title">What I know, and what I don't yet</h2>
+      <p data-i18n="cosmic.know.p1">I know the tutorial works, because 32 people showed me on the first version. I don't have that for the redesign yet, so I won't claim it plays better. These are the questions I'd take into the next round:</p>
+      <ul class="list">
+        <li data-i18n="cosmic.know.li1">Do first-time players still understand the game straight away?</li>
+        <li data-i18n="cosmic.know.li2">Do more people press Play again now that it's the loudest thing on the screen?</li>
+        <li data-i18n="cosmic.know.li3">Can people say how many lives they have left without looking away from the ship?</li>
+      </ul>
       <div class="jump">
         <a href="#top" data-i18n="cs.backTop">Back to top</a>
         <a href="../index.html" data-i18n="cs.home">Home</a>
