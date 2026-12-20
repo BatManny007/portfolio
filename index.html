@@ -494,45 +494,10 @@
     .social-icons a:hover { opacity: 1; color: var(--cyan); }
     .social-icons svg { width: 22px; height: 22px; fill: currentColor; }
 
-    /* Featured case study in the hero */
-    .hero-featured {
-      display: grid;
-      grid-template-columns: 160px minmax(0, 1fr);
-      gap: 20px;
-      align-items: center;
-      max-width: 580px;
-      padding: 12px 20px 12px 12px;
-      background: rgba(10, 10, 10, 0.94);
-      border: 1px solid rgba(255,255,255,0.14);
-      color: inherit;
-      text-decoration: none;
-      transition: border-color 0.25s ease, transform 0.25s ease, opacity 0.6s ease;
-    }
-    .hero-featured:hover { border-color: rgba(84,218,255,0.6); }
-    .hero-featured:focus-visible { outline: 2px solid rgba(84,218,255,0.9); outline-offset: 2px; }
-    .hero-featured-thumb { aspect-ratio: 16 / 10; overflow: hidden; background: #141414; }
-    .hero-featured-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
-    .hero-featured:hover .hero-featured-thumb img { transform: scale(1.04); }
-    .hero-featured-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .hero-featured-eyebrow {
-      font-family: Inter, system-ui, sans-serif;
-      font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--cyan);
-    }
-    .hero-featured-title {
-      font-family: 'Orbitron', monospace;
-      font-size: clamp(16px, 1.4vw, 20px); font-weight: 600; line-height: 1.25; color: var(--white);
-    }
-    .hero-featured-result {
-      font-family: Inter, system-ui, sans-serif;
-      font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.74);
-    }
-
     @media (min-width: 769px) and (max-height: 820px) {
       .hero-left { padding-top: 24px; padding-bottom: 24px; gap: 24px; }
       .hero-headline { font-size: clamp(28px, 3.2vw, 44px); }
       .hero-actions { gap: 16px; }
-      .hero-featured { grid-template-columns: 128px minmax(0, 1fr); padding: 10px 16px 10px 10px; }
       .hero-buttons .cta-btn { padding: 12px 20px; }
     }
 
@@ -550,8 +515,7 @@
       display: inline-flex; gap: 6px; align-items: center;
     }
     .card-cta span[aria-hidden] { transition: transform 0.2s ease; }
-    .project-card:hover .card-cta span[aria-hidden],
-    .hero-featured:hover .card-cta span[aria-hidden] { transform: translateX(3px); }
+    .project-card:hover .card-cta span[aria-hidden] { transform: translateX(3px); }
 
     /* Right column — Batman */
     .hero-right {
@@ -1004,13 +968,14 @@
 
     /* ─── WORKS SECTION ────────────────────────────────── */
     #work {
-      height: 100vh;
+      height: auto;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       padding-top: calc(var(--nav-h) + 40px);
-      padding-bottom: 0;
+      padding-bottom: 80px;
       position: relative;
-      overflow: hidden;
+      overflow: visible;
       background: #000000;
     }
 
@@ -1020,20 +985,18 @@
       margin: 0 auto;
       flex: 1;
       display: grid;
-      grid-template-columns: 1fr 500px;
+      grid-template-columns: 1fr;
       align-items: stretch;
       min-height: 0;
-      height: 100%;
     }
 
     .work-content {
-      padding: 0 0 0 115px;
+      padding: 0 115px;
       display: flex;
       flex-direction: column;
       gap: 28px;
       min-height: 0;
       padding-bottom: 32px;
-      height: 100%;
     }
 
     /* Filter tabs */
@@ -1078,9 +1041,8 @@
       flex-direction: column;
       gap: 18px;
       width: min(100%, 1120px);
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
+      flex: none;
+      overflow: visible;
       padding-right: 16px;
       scrollbar-color: rgba(255,255,255,0.22) transparent;
       scrollbar-width: thin;
@@ -1227,48 +1189,13 @@
       font-family: Inter, system-ui, sans-serif;
     }
 
-    .work-batman {
-      width: 500px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-end;
-      position: relative;
-      flex-shrink: 0;
-      overflow: visible;
-      min-height: 0;
-      height: 100%;
-    }
-
-    #batman-beyond-wrap {
-      height: 100%;
-      width: auto;
-      position: absolute;
-      right: -80px;
-      bottom: 0;
-    }
-
     /* Lift the dark illustration off pure black without changing its cyan fills */
-    #batman-beyond-wrap::before {
-      content: "";
-      position: absolute;
-      inset: -40px -60px -60px -60px;
-      background: radial-gradient(closest-side at 55% 35%, rgba(255,255,255,0.06), rgba(0,0,0,0) 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-    #batman-beyond-wrap svg {
-      width: auto;
-      height: 100%;
-      display: block;
-      position: relative;
-      z-index: 1;
-    }
 
     /* Brighten Batman Beyond fills (keep cyan + original strokes untouched) */
-    #batman-beyond-wrap svg [fill="#010101"] { fill: #121212 !important; }
-    #batman-beyond-wrap svg [fill="#010203"] { fill: #151515 !important; }
-    #batman-beyond-wrap svg [fill="#050709"] { fill: #191919 !important; }
-    #batman-beyond-wrap svg [fill="white"][fill-opacity="0.04"] { fill-opacity: 0.05 !important; }
+    #batman-svg-wrap svg [fill="#010101"] { fill: #121212 !important; }
+    #batman-svg-wrap svg [fill="#010203"] { fill: #151515 !important; }
+    #batman-svg-wrap svg [fill="#050709"] { fill: #191919 !important; }
+    #batman-svg-wrap svg [fill="white"][fill-opacity="0.04"] { fill-opacity: 0.05 !important; }
 
     /* Batman Beyond eye glow */
     #bb-eye-left, #bb-eye-right {
@@ -1315,20 +1242,8 @@
         min-height: calc(100vh - var(--nav-h));
       }
 
-      /* Batman goes below text on mobile */
-      .hero-right {
-        order: 1;
-        min-height: 300px;
-        height: 320px;
-        padding-right: 0;
-        justify-content: center;
-        align-items: center;
-      }
-
-      #batman-svg-wrap {
-        width: 260px;
-        padding: 32px 0;
-      }
+      /* No hero illustration on mobile */
+      .hero-right { display: none; }
 
       .hero-left {
         padding: 32px 24px 32px;
@@ -1368,14 +1283,6 @@
 
       .hero-headline { font-size: clamp(28px, 7vw, 42px); }
 
-      .hero-featured {
-        grid-template-columns: 96px minmax(0, 1fr);
-        gap: 14px;
-        width: 100%;
-        text-align: left;
-        padding: 10px 14px 10px 10px;
-      }
-      .hero-featured-result { display: none; }
       .card-result { font-size: 14px; }
 
       .cta-btn { font-size: 16px; }
@@ -1510,12 +1417,9 @@
         font-size: 9px;
         padding: 3px 8px;
       }
-      .work-batman { display: none; }
     }
 
     @media (max-width: 480px) {
-      #batman-svg-wrap { width: 240px; }
-      .hero-right { height: 280px; min-height: 280px; }
       .project-card { grid-template-columns: 1fr; }
       .work-content { padding: 0 14px; gap: 14px; align-items: center; }
       .filter-bar {
@@ -1576,8 +1480,8 @@
     }
 
     /* ─── BATMAN BEYOND WORK SECTION — Eye Blink ─────────── */
-    #batman-beyond-wrap #left-eye,
-    #batman-beyond-wrap #right-eye {
+    #batman-svg-wrap #left-eye,
+    #batman-svg-wrap #right-eye {
       transform-box: fill-box;
       transform-origin: 50% 50%;
       animation: bb-eye-blink 4s ease-in-out infinite;
@@ -1714,16 +1618,6 @@
 
         <div class="hero-actions">
 
-          <a class="hero-featured reveal-after" id="hero-featured" href="work/euphoria.html">
-            <div class="hero-featured-thumb"><img src="assets/images/euphoria-tap-traders.jpg" alt="" width="160" height="100"></div>
-            <div class="hero-featured-info">
-              <span class="hero-featured-eyebrow" data-i18n="hero.featured.eyebrow">Featured case study</span>
-              <span class="hero-featured-title" data-i18n="card.euphoria.title">Trade First, Sign Up Last</span>
-              <span class="hero-featured-result" data-i18n="card.euphoria.result">Pitched to Euphoria's co-founder and shared with the team. Euphoria then launched Demo Trading.</span>
-              <span class="card-cta"><span data-i18n="card.read">Read case study</span> <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-
           <div class="hero-buttons">
             <a href="#work" class="cta-btn reveal-after" data-i18n="hero.btn.work">View All Work</a>
             <a href="#contact" class="cta-btn cta-btn--ghost reveal-after" data-i18n="hero.btn.contact">Send the Bat-Signal</a>
@@ -1733,122 +1627,6 @@
       <!-- Right — Batman -->
       <div class="hero-right">
         <div id="batman-svg-wrap" class="reveal from-right">
-          <svg width="570" height="744" viewBox="0 0 570 744" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <g id="batman-1">
-              <g id="Batman">
-                <g id="body">
-                  <path id="left-neck-shoulder-light" d="M216.64 398.691C221.495 378.059 220.281 352.571 220.281 351.358C219.068 357.224 215.548 373.204 211.179 390.195C205.717 411.434 202.683 411.434 189.333 418.716C175.982 425.999 117.726 442.99 78.2818 448.451C46.7263 452.821 12.9458 465.241 0 470.904L20.0256 466.05C38.8375 461.195 49.1537 461.195 97.0937 456.947C145.034 452.699 201.065 460.79 224.529 466.05C216.843 459.374 201.105 445.053 199.649 441.169C197.828 436.315 211.786 419.323 216.64 398.691Z" fill="#353535"/>
-                  <path id="right-neck-shoulder-light" d="M352.571 398.691C347.717 378.059 348.93 352.571 348.93 351.358C350.144 357.224 353.664 373.204 358.033 390.195C363.494 411.434 366.529 411.434 379.879 418.716C393.229 425.999 451.486 442.99 490.93 448.451C522.485 452.821 556.266 465.241 569.212 470.904L549.186 466.05C530.374 461.195 520.058 461.195 472.118 456.947C424.178 452.699 368.147 460.79 344.683 466.05C352.369 459.374 368.106 445.053 369.563 441.169C371.383 436.315 357.426 419.323 352.571 398.691Z" fill="#222222"/>
-                  <g id="bat-logo">
-                    <g id="batlogo-glow" opacity="0.3" filter="url(#filter0_f_34_29)">
-                      <path d="M425.999 508.528C419.526 520.867 404.395 549.672 395.657 566.178C386.918 582.683 384.734 608.252 384.734 618.972C374.822 623.423 350.751 634.75 333.759 644.46C316.768 654.169 293.507 688.152 284 703.93C274.493 688.152 251.23 654.169 234.239 644.46C217.247 634.75 193.176 623.423 183.264 618.972C183.264 608.252 181.08 582.683 172.341 566.178C163.603 549.672 148.472 520.867 142 508.528L220.282 554.041C220.889 572.65 226.593 609.87 244.555 609.87C267.008 609.87 270.649 592.271 270.649 572.246C271.66 575.28 277.689 580.742 284 580.742C290.31 580.742 296.338 575.28 297.349 572.246C297.349 592.271 300.99 609.87 323.443 609.87C341.405 609.87 347.109 572.65 347.716 554.041L425.999 508.528Z" fill="#54DAFF"/>
-                    </g>
-                    <path id="batlogo" d="M425.999 506.708C419.526 519.047 404.395 547.851 395.657 564.357C386.918 580.863 384.734 606.431 384.734 617.152C374.822 621.602 350.751 632.93 333.759 642.639C316.768 652.349 293.507 686.331 284 702.109C274.493 686.331 251.23 652.349 234.239 642.639C217.247 632.93 193.176 621.602 183.264 617.152C183.264 606.431 181.08 580.863 172.341 564.357C163.603 547.851 148.472 519.047 142 506.708L220.282 552.22C220.889 570.83 226.593 608.049 244.555 608.049C267.008 608.049 270.649 590.451 270.649 570.425C271.66 573.46 277.689 578.922 284 578.922C290.31 578.921 296.338 573.46 297.349 570.425C297.349 590.451 300.991 608.049 323.444 608.049C341.406 608.049 347.11 570.83 347.717 552.22L425.999 506.708Z" fill="#33BADF"/>
-                  </g>
-                </g>
-                <g id="head">
-                  <path id="nose-light" d="M283.392 302.811V261.546C273.683 263.488 271.66 282.583 271.862 291.888L283.392 302.811Z" fill="#353535"/>
-                  <path id="left-face-light" d="M222.102 281.572C198.314 248.56 180.028 80.5069 174.162 0C169.793 108.259 193.783 270.851 206.324 338.614L258.512 392.016V330.725L251.837 333.76L246.982 300.384L223.315 337.401L218.461 293.708L222.102 281.572Z" fill="#353535"/>
-                  <path id="right-face-light" d="M347.717 281.572C371.505 248.56 389.791 80.5069 395.657 0C400.026 108.259 376.036 270.851 363.494 338.614L311.307 392.016V330.725L317.982 333.76L322.836 300.384L346.503 337.401L351.358 293.708L347.717 281.572Z" fill="#212121"/>
-                  <g id="head-top">
-                    <path id="top-left-light" d="M222.709 163.846L213.606 131.683C236.666 115.906 269.435 110.242 284.606 111.051V137.145C250.138 135.688 228.979 154.339 222.709 163.846Z" fill="#353535"/>
-                    <path id="top-right-light" d="M346.503 163.846L355.606 131.683C332.546 115.906 299.777 110.242 284.606 111.051V137.145C319.074 135.688 340.232 154.339 346.503 163.846Z" fill="#212121"/>
-                  </g>
-                  <g id="eye">
-                    <path id="left-eye" d="M246.982 262.153C252.322 263.609 262.153 256.691 266.401 253.05L212.999 225.136C215.427 241.521 240.307 260.332 246.982 262.153Z" fill="white"/>
-                    <path id="right-eye" d="M322.836 262.153C317.496 263.609 307.666 256.691 303.418 253.05L356.819 225.136C354.392 241.521 329.512 260.332 322.836 262.153Z" fill="white"/>
-                  </g>
-                </g>
-              </g>
-            </g>
-            <defs>
-              <filter id="filter0_f_34_29" x="102.798" y="469.327" width="362.402" height="273.805" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                <feFlood flood-opacity="0" result="BackgroundImageFix"/>
-                <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-                <feGaussianBlur stdDeviation="19.6008" result="effect1_foregroundBlur_34_29"/>
-              </filter>
-            </defs>
-          </svg>
-        </div>
-      </div><!-- /.hero-right -->
-      </div><!-- /.hero-inner -->
-    </section>
-
-    <!-- ── WORK SECTION ── -->
-    <section id="work" class="section-transition">
-      <div class="work-inner">
-
-      <!-- Left: content -->
-      <div class="work-content">
-
-        <!-- Filter bar -->
-        <div class="filter-bar" id="filter-bar">
-          <button class="filter-btn active" data-filter="all" data-i18n="filter.all">All</button>
-          <button class="filter-btn" data-filter="case-study" data-i18n="filter.caseStudy">Case Study</button>
-          <button class="filter-btn" data-filter="vibe-coded" data-i18n="filter.vibeCoded">Vibe-Coded</button>
-          <button class="filter-btn" data-filter="side-quests" data-i18n="filter.sideQuests">Side Quests</button>
-          <!-- Brand & Visual tab hidden: no cards in that category right now. -->
-          <!-- <button class="filter-btn" data-filter="brand-visual" data-i18n="filter.brandVisual">Brand & Visual</button> -->
-        </div>
-
-        <!-- Project grid — real HTML so it's visible to crawlers/scrapers.
-             To add/edit a project, edit a card below. The `data-category`
-             attribute drives the filter tabs (space-separated categories).
-             Archived (not shown): razor-dao, unity-core, white-dogs, pendax, elite-global. -->
-        <div class="project-grid" id="project-grid">
-          <a class="project-card" href="work/razor-multichain-home.html" target="_self" rel="noopener noreferrer" data-category="case-study">
-            <div class="card-thumbnail"><img src="assets/images/razor-multichain-home-thumb.jpg" alt="Razor Wallet's redesigned multi-chain home: all networks, a network picker with a donut chart, and three networks selected" loading="lazy"></div>
-            <div class="card-info">
-              <div class="card-title" data-i18n="card.razorhome.title">Every Chain, Your Choice</div>
-              <div class="card-tags"><span class="card-tag" data-i18n="filter.caseStudy">Case Study</span></div>
-              <div class="card-result" data-i18n="card.razorhome.result">Rated easier, 6.8 vs 5.7 out of 7, by 20 testers</div>
-              <div class="card-description" data-i18n="card.razorhome.desc">A multi-select network switcher for Razor Wallet's multi-chain home, A/B tested against the shipped app with 20 people: rated far easier (6.8 vs 5.7 out of 7) and chosen by 14 of 17 with a preference. Shipping with one fix from testing.</div>
-              <div class="card-company">Razor Wallet</div>
-              <span class="card-cta"><span data-i18n="card.read">Read case study</span> <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-          <a class="project-card" href="work/euphoria.html" target="_self" rel="noopener noreferrer" data-category="case-study">
-            <div class="card-thumbnail"><img src="assets/images/euphoria-tap-traders.jpg" alt="Trade First, Sign Up Last by Euphoria (self-initiated)" loading="lazy"></div>
-            <div class="card-info">
-              <div class="card-title" data-i18n="card.euphoria.title">Trade First, Sign Up Last</div>
-              <div class="card-tags"><span class="card-tag" data-i18n="filter.caseStudy">Case Study</span></div>
-              <div class="card-result" data-i18n="card.euphoria.result">Pitched to Euphoria's co-founder and shared with the team. Euphoria then launched Demo Trading.</div>
-              <div class="card-description" data-i18n="card.euphoria.desc">A self-initiated onboarding concept for Euphoria: first-time users make a Tap Trade with virtual money, see a win or a loss explained, and only then create an account.</div>
-              <div class="card-company">Euphoria (self-initiated)</div>
-              <span class="card-cta"><span data-i18n="card.read">Read case study</span> <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-          <a class="project-card" href="work/grey.html" target="_self" rel="noopener noreferrer" data-category="case-study side-quests">
-            <div class="card-thumbnail"><img src="assets/images/grey.jpg" alt="One Question That Made Sending Crypto Feel Easier by Grey (self-initiated)" loading="lazy"></div>
-            <div class="card-info">
-              <div class="card-title" data-i18n="card.grey.title">One Question That Made Sending Crypto Feel Easier</div>
-              <div class="card-tags"><span class="card-tag" data-i18n="filter.caseStudy">Case Study</span><span class="card-tag" data-i18n="filter.sideQuests">Side Quests</span></div>
-              <div class="card-result" data-i18n="card.grey.result">9 of 11 testers found it easier</div>
-              <div class="card-description" data-i18n="card.grey.desc">A self-initiated redesign of Grey's send flow, A/B tested with 11 crypto senders: 9 of 11 found it easier when the app asks where the money is going first.</div>
-              <div class="card-company">Grey (self-initiated)</div>
-              <span class="card-cta"><span data-i18n="card.read">Read case study</span> <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-          <a class="project-card" href="work/cosmic-gunner.html" target="_self" rel="noopener noreferrer" data-category="side-quests vibe-coded case-study">
-            <div class="card-thumbnail"><img src="assets/images/cosmic-gunner.jpg" alt="A Game UI Built to Stay Readable at Full Throttle by Cosmic Gunner" loading="lazy"></div>
-            <div class="card-info">
-              <div class="card-title" data-i18n="card.cosmic.title">A Game UI Built to Stay Readable at Full Throttle</div>
-              <div class="card-tags"><span class="card-tag" data-i18n="filter.sideQuests">Side Quests</span><span class="card-tag" data-i18n="filter.vibeCoded">Vibe-Coded</span><span class="card-tag" data-i18n="filter.caseStudy">Case Study</span></div>
-              <div class="card-description" data-i18n="card.cosmic.desc">A game UI case study focused on onboarding, scoring, and a lighter interface that stays readable and responsive while the action is moving.</div>
-              <div class="card-company">Cosmic Gunner</div>
-              <span class="card-cta"><span data-i18n="card.read">Read case study</span> <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-          <div class="empty-state" id="empty-state">
-            <p data-i18n="filter.empty">NO PROJECTS IN THIS CATEGORY YET</p>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Right: Batman Beyond -->
-      <div class="work-batman">
-        <div id="batman-beyond-wrap">
           <svg width="467" height="882" viewBox="580 100 467 882" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="bat2">
 <path id="right-hand" d="M679.414 477.427C687.036 468.073 711.46 459.961 722.719 457.074L728.349 567.935L708.428 639.389L699.334 669.269C698.901 674.899 697.948 687.111 697.602 690.922C697.169 695.685 683.311 723.834 675.516 732.495C667.721 741.156 654.73 767.139 651.265 777.965C648.494 786.626 646.646 794.854 646.069 797.886L644.77 807.413C647.945 812.032 654.73 822.05 656.462 825.168C658.194 828.286 658.627 838.881 658.627 843.789C660.215 847.542 663.391 855.568 663.391 857.647C663.391 859.726 658.772 864.287 656.462 866.308V871.938C656.462 872.977 649.822 875.835 646.502 877.134L636.975 882.764L630.046 879.3C627.303 879.155 620.432 878.26 614.889 875.835C609.346 873.41 601.32 862.699 598 857.647L605.362 803.082C606.517 796.009 609.346 780.564 611.425 775.367C614.023 768.871 624.416 696.552 628.314 681.395C631.432 669.269 646.646 641.121 653.864 628.562C655.307 621.778 658.541 605.697 659.926 595.65C661.312 585.604 665.123 564.904 666.855 555.81C665.845 551.479 663.651 539.44 662.958 525.929C662.092 509.04 669.887 489.12 679.414 477.427Z" fill="#010101" stroke="#03070a" stroke-width="0.866104"/>
@@ -2007,7 +1785,82 @@
 </script>
 </svg>
         </div>
-      </div><!-- /.work-batman -->
+      </div><!-- /.hero-right -->
+      </div><!-- /.hero-inner -->
+    </section>
+
+    <!-- ── WORK SECTION ── -->
+    <section id="work" class="section-transition">
+      <div class="work-inner">
+
+      <!-- Left: content -->
+      <div class="work-content">
+
+        <!-- Filter bar -->
+        <div class="filter-bar" id="filter-bar">
+          <button class="filter-btn active" data-filter="all" data-i18n="filter.all">All</button>
+          <button class="filter-btn" data-filter="case-study" data-i18n="filter.caseStudy">Case Study</button>
+          <button class="filter-btn" data-filter="vibe-coded" data-i18n="filter.vibeCoded">Vibe-Coded</button>
+          <button class="filter-btn" data-filter="side-quests" data-i18n="filter.sideQuests">Side Quests</button>
+          <!-- Brand & Visual tab hidden: no cards in that category right now. -->
+          <!-- <button class="filter-btn" data-filter="brand-visual" data-i18n="filter.brandVisual">Brand & Visual</button> -->
+        </div>
+
+        <!-- Project grid — real HTML so it's visible to crawlers/scrapers.
+             To add/edit a project, edit a card below. The `data-category`
+             attribute drives the filter tabs (space-separated categories).
+             Archived (not shown): razor-dao, unity-core, white-dogs, pendax, elite-global. -->
+        <div class="project-grid" id="project-grid">
+          <a class="project-card" href="work/razor-multichain-home.html" target="_self" rel="noopener noreferrer" data-category="case-study">
+            <div class="card-thumbnail"><img src="assets/images/razor-multichain-home-card.jpg" alt="Razor Wallet's redesigned multi-chain home: all networks, a network picker with a donut chart, and three networks selected" loading="lazy"></div>
+            <div class="card-info">
+              <div class="card-title" data-i18n="card.razorhome.title">Every Chain, Your Choice</div>
+              <div class="card-tags"><span class="card-tag" data-i18n="filter.caseStudy">Case Study</span></div>
+              <div class="card-result" data-i18n="card.razorhome.result">Rated easier, 6.8 vs 5.7 out of 7, by 20 testers</div>
+              <div class="card-description" data-i18n="card.razorhome.desc">A multi-select network switcher for Razor Wallet's multi-chain home, A/B tested against the shipped app with 20 people: rated far easier (6.8 vs 5.7 out of 7) and chosen by 14 of 17 with a preference. Shipping with one fix from testing.</div>
+              <div class="card-company">Razor Wallet</div>
+              <span class="card-cta"><span data-i18n="card.read">Read case study</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="project-card" href="work/euphoria.html" target="_self" rel="noopener noreferrer" data-category="case-study">
+            <div class="card-thumbnail"><img src="assets/images/euphoria-tap-traders-card.jpg" alt="Trade First, Sign Up Last by Euphoria (self-initiated)" loading="lazy"></div>
+            <div class="card-info">
+              <div class="card-title" data-i18n="card.euphoria.title">Trade First, Sign Up Last</div>
+              <div class="card-tags"><span class="card-tag" data-i18n="filter.caseStudy">Case Study</span></div>
+              <div class="card-result" data-i18n="card.euphoria.result">Pitched to Euphoria's co-founder and shared with the team. Euphoria then launched Demo Trading.</div>
+              <div class="card-description" data-i18n="card.euphoria.desc">A self-initiated onboarding concept for Euphoria: first-time users make a Tap Trade with virtual money, see a win or a loss explained, and only then create an account.</div>
+              <div class="card-company">Euphoria (self-initiated)</div>
+              <span class="card-cta"><span data-i18n="card.read">Read case study</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="project-card" href="work/grey.html" target="_self" rel="noopener noreferrer" data-category="case-study side-quests">
+            <div class="card-thumbnail"><img src="assets/images/grey.jpg" alt="One Question That Made Sending Crypto Feel Easier by Grey (self-initiated)" loading="lazy"></div>
+            <div class="card-info">
+              <div class="card-title" data-i18n="card.grey.title">One Question That Made Sending Crypto Feel Easier</div>
+              <div class="card-tags"><span class="card-tag" data-i18n="filter.caseStudy">Case Study</span><span class="card-tag" data-i18n="filter.sideQuests">Side Quests</span></div>
+              <div class="card-result" data-i18n="card.grey.result">9 of 11 testers found it easier</div>
+              <div class="card-description" data-i18n="card.grey.desc">A self-initiated redesign of Grey's send flow, A/B tested with 11 crypto senders: 9 of 11 found it easier when the app asks where the money is going first.</div>
+              <div class="card-company">Grey (self-initiated)</div>
+              <span class="card-cta"><span data-i18n="card.read">Read case study</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="project-card" href="work/cosmic-gunner.html" target="_self" rel="noopener noreferrer" data-category="side-quests vibe-coded case-study">
+            <div class="card-thumbnail"><img src="assets/images/cosmic-gunner.jpg" alt="A Game UI Built to Stay Readable at Full Throttle by Cosmic Gunner" loading="lazy"></div>
+            <div class="card-info">
+              <div class="card-title" data-i18n="card.cosmic.title">A Game UI Built to Stay Readable at Full Throttle</div>
+              <div class="card-tags"><span class="card-tag" data-i18n="filter.sideQuests">Side Quests</span><span class="card-tag" data-i18n="filter.vibeCoded">Vibe-Coded</span><span class="card-tag" data-i18n="filter.caseStudy">Case Study</span></div>
+              <div class="card-description" data-i18n="card.cosmic.desc">A game UI case study focused on onboarding, scoring, and a lighter interface that stays readable and responsive while the action is moving.</div>
+              <div class="card-company">Cosmic Gunner</div>
+              <span class="card-cta"><span data-i18n="card.read">Read case study</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <div class="empty-state" id="empty-state">
+            <p data-i18n="filter.empty">NO PROJECTS IN THIS CATEGORY YET</p>
+          </div>
+        </div>
+
+      </div>
+
       </div><!-- /.work-inner -->
 
     </section>
@@ -2432,9 +2285,8 @@
       const sub       = document.getElementById('hero-sub');
       const stat      = document.getElementById('hero-stat');
       const buttons   = Array.from(document.querySelectorAll('.hero-buttons .cta-btn'));
-      const featured  = document.getElementById('hero-featured');
       const words     = splitWords(headline);
-      const tail      = [sub, stat, featured, ...buttons].filter(Boolean);
+      const tail      = [sub, stat, ...buttons].filter(Boolean);
 
       // Batman slides in immediately (CSS-driven)
       batmanEl.classList.add('in');

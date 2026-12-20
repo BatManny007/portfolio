@@ -6,7 +6,7 @@ kicker: A self-initiated checkout redesign
 tags: Prospeo, Research
 image: ../assets/images/prospeo-company-name-02-live-form.jpg
 imageAlt: Photo of Prospeo's live billing form with the Company name field empty and a red "Please enter your billing details" message. Email, street number and postal code are covered.
-thumbnail: ../assets/images/prospeo-company-name-03-saved-details.png
+thumbnail: ../assets/images/prospeo-company-name-thumb.jpg
 ---
 
 <p class="disclaimer">This is self-initiated work for my portfolio. I am not affiliated with Prospeo and had no access to their data. The "before" and "after" screens are my rebuilds from screenshots of the live checkout, with placeholder personal data.</p>

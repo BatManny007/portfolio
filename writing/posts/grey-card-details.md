@@ -6,7 +6,7 @@ kicker: A follow-up to my Grey send-flow case study
 tags: Grey, Research
 image: ../assets/images/grey-card-details-02-first-taps.jpg
 imageAlt: Tap map of first taps on Grey's Cards screen. Most land on the card image, a few on Details. Card image 55%, Details 14%.
-thumbnail: ../assets/images/grey-card-details.jpg
+thumbnail: ../assets/images/grey-card-details-thumb.jpg
 ---
 
 <div class="hero-meta" style="margin-top: 0;">
