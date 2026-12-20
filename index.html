@@ -501,6 +501,12 @@
       .hero-buttons .cta-btn { padding: 12px 20px; }
     }
 
+    /* Desktop: hero buttons sit side by side at their natural width */
+    @media (min-width: 769px) {
+      .hero-buttons { flex-wrap: nowrap; gap: clamp(10px, 1.2vw, 16px); }
+      .hero-buttons .cta-btn { flex: 0 0 auto; align-self: stretch; font-size: clamp(13px, 1.35vw, 20px); padding: 14px clamp(14px, 1.7vw, 24px); }
+    }
+
     /* Result line and read link on cards */
     .card-result {
       font-family: Inter, system-ui, sans-serif;
@@ -1505,6 +1511,23 @@
       96%             { transform: scaleY(0.1); }
       98%             { transform: scaleY(1); }
     }
+
+    /* ─── WORKS PEEKS UNDER THE HERO ────────────────────── */
+    #homepage { --peek: 220px; }
+    #home { min-height: calc(100vh - var(--peek)); min-height: calc(100svh - var(--peek)); }
+    #work { padding-top: 36px; scroll-margin-top: var(--nav-h); }
+    @media (min-width: 769px) {
+      .hero-right { min-height: 0; }
+      #batman-svg-wrap { padding-top: 16px; padding-bottom: 0; }
+      #batman-svg-wrap svg { max-height: max(400px, calc(100vh - var(--nav-h) - var(--peek) - 16px)); }
+      .hero-left { padding-top: 24px; padding-bottom: 24px; }
+    }
+    @media (max-width: 768px) {
+      #homepage { --peek: 180px; }
+      .hero-inner { min-height: 0; }
+      .hero-left { padding-top: 20px; padding-bottom: 20px; }
+      #work { padding-top: 16px; }
+    }
   </style>
   <!-- Loader already seen this session: hide it before first paint so a
        reload doesn't flash it. The main script then reveals the homepage. -->
@@ -1823,7 +1846,7 @@
              Archived (not shown): razor-dao, unity-core, white-dogs, pendax, elite-global. -->
         <div class="project-grid" id="project-grid">
           <a class="project-card" href="work/razor-multichain-home.html" target="_self" rel="noopener noreferrer" data-category="case-study">
-            <div class="card-thumbnail"><img src="assets/images/razor-multichain-home-card.jpg" alt="Razor Wallet's redesigned multi-chain home: all networks, a network picker with a donut chart, and three networks selected" loading="lazy"></div>
+            <div class="card-thumbnail"><img src="assets/images/razor-multichain-home-card.jpg" alt="Razor Wallet's redesigned multi-chain home: all networks, a network picker with a donut chart, and three networks selected"></div>
             <div class="card-info">
               <div class="card-title" data-i18n="card.razorhome.title">Every Chain, Your Choice</div>
               <div class="card-tags"><span class="card-tag" data-i18n="filter.caseStudy">Case Study</span></div>
@@ -1834,7 +1857,7 @@
             </div>
           </a>
           <a class="project-card" href="work/euphoria.html" target="_self" rel="noopener noreferrer" data-category="case-study">
-            <div class="card-thumbnail"><img src="assets/images/euphoria-tap-traders-card.jpg" alt="Trade First, Sign Up Last by Euphoria (self-initiated)" loading="lazy"></div>
+            <div class="card-thumbnail"><img src="assets/images/euphoria-tap-traders-card.jpg" alt="Trade First, Sign Up Last by Euphoria (self-initiated)"></div>
             <div class="card-info">
               <div class="card-title" data-i18n="card.euphoria.title">Trade First, Sign Up Last</div>
               <div class="card-tags"><span class="card-tag" data-i18n="filter.caseStudy">Case Study</span></div>
@@ -2224,7 +2247,7 @@
         }
         sectionObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.18 });
+    }, { threshold: 0 });
 
     document.querySelectorAll('.section-transition').forEach(sec => sectionObserver.observe(sec));
 
