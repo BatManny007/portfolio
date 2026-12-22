@@ -367,11 +367,14 @@
       border-top: 1px solid rgba(255,255,255,0.08);
       transform: translateY(-10px);
       opacity: 0;
-      transition: transform 0.3s ease, opacity 0.3s ease;
+      visibility: hidden; /* closed menu must not catch taps meant for the page */
+      transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
     }
     #mobile-nav.open {
       transform: translateY(0);
       opacity: 1;
+      visibility: visible;
+      transition-delay: 0s;
     }
     #mobile-nav a {
       display: flex;
