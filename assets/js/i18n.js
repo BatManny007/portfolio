@@ -3296,6 +3296,10 @@
           if (dropdown) {
             dropdown.classList.remove('open');
             dropdown.querySelector('.lang-dropdown-btn')?.setAttribute('aria-expanded', 'false');
+            // The list is hidden now, so keyboard users go back to its button
+            if (e.detail === 0) dropdown.querySelector('.lang-dropdown-btn')?.focus({ preventScroll: true });
+            // Postcard animation, on pages that load lang-trip.js
+            window.langTrip?.go(dropdown, lang);
           }
         }
         return;
