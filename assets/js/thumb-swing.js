@@ -49,10 +49,10 @@
     ],
     'euphoria-tap-traders-card.jpg': [
       ['pop', 153.5, 374.5, 23, 23, 11.5, '#1a0810'],
-      ['pop', 260, 447, 62, 60, 10, '#381d24', { r: -14 }],
-      ['pop', 260, 503, 62, 60, 10, '#381c24', { r: -14 }],
-      ['pop', 260, 616, 62, 60, 10, '#381d24', { r: -14 }],
-      ['pop', 260, 672, 62, 60, 10, '#371d23', { r: -14 }],
+      ['pop', 260, 447, 62, 60, 10, '#311621', { r: -14 }],
+      ['pop', 260, 503, 62, 60, 10, '#311621', { r: -14 }],
+      ['pop', 260, 616, 62, 60, 10, '#311621', { r: -14 }],
+      ['pop', 260, 672, 62, 60, 10, '#311621', { r: -14 }],
       ['pop', 214, 575, 16, 16, 8, '#311621'],
       ['goat', 565, 259, 275, 264, 0, 'none', { src: 'goat', clip: [612, 259, 840, 259, 840, 523, 565, 523, 565, 408, 621, 408, 621, 384, 603, 372, 603, 352, 612, 352] }],
       ['pop', 768, 168, 31, 41, 0, 'none', { src: 'goat', y: -60, r: -120 }],
@@ -77,7 +77,7 @@
       ['ship', 138, 355, 48, 45, 0, '#080b14', { y: -50 }],
       ['ship', 220, 482, 48, 45, 0, '#070a11', { y: -50 }],
       ['ship', 320, 573, 48, 45, 0, '#080910', { y: -50 }],
-      ['ship', 263, 847, 71, 70, 0, '#05070c', { y: 45 }],
+      ['ship', 263, 847, 71, 70, 0, '#05070c', { y: 45, r: 0 }],
       ['dot', 295, 815, 8, 18, 0, '#05070c', { y: 45 }],
       ['dot', 295, 778, 8, 18, 0, '#06080d', { y: 60 }],
       ['dot', 295, 741, 8, 18, 0, '#06080d', { y: 75 }],
@@ -148,11 +148,13 @@
     ],
   };
 
-  // Extra artwork for the goat: a cutout, and the ray background without the goat
+  // Extra artwork for the goat: a cutout, the ray background without the goat, and the
+  // whole screen with no rays at all, which covers them until the goat has landed
   const EXTRA = {
     'euphoria-tap-traders-card.jpg': {
       goat: { file: 'euphoria-card-goat.png', x: 530, y: 153, w: 340, h: 370 },
       under: { file: 'euphoria-card-rays.jpg', x: 530, y: 153, w: 340, h: 370 },
+      cover: { file: 'euphoria-card-dark.jpg', x: 525, y: 148, w: 349, h: 754, r: 30, color: '#1b0911' },
     },
   };
 
@@ -177,6 +179,28 @@
   const STIFFNESS = 170;
   const ENTER_DAMPING = 10;
   const HOVER_DAMPING = 7;
+  const RAYS_DELAY = 420;  // ms after the goat starts rising before the rays glow in
+
+  /* Cosmic Gunner's first screen is a paused game, so it plays for a few seconds and
+     then pauses. The round starts and ends on the exact frame in the picture, which is
+     why hovering can un-pause it without a jump. Positions are pixels in the picture,
+     times are seconds. */
+  const GAME = {
+    'cosmic-gunner-thumb.jpg': {
+      length: 4.8,
+      fall: 95,           // enemy speed, pixels per second
+      bullet: 620,        // bullet speed
+      nose: 848,          // where bullets leave the ship
+      field: [120, 291, 356, 640],
+      enemies: [3, 4, 5, 6], ship: 7, bullets: [10, 9, 8],  // places in the THUMBS list
+      hits: [[0, 0.58], [3, 1.4], [2, 2.3], [1, 3.3]],      // [which enemy, when]
+      path: [[0, 0], [0.35, 0], [1.15, 45.5], [1.45, 45.5], [2.05, -54.5], [2.35, -54.5],
+        [3.05, -136.5], [3.35, -136.5], [4.35, 0], [4.8, 0]], // ship: [when, how far sideways]
+      kills: { box: [233, 261, 28, 19], x: 236, value: 48 },
+      time: { box: [301, 261, 46, 19], x: 302.6, value: 72.4 },
+      pause: [395, 261, 20],
+    },
+  };
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!('IntersectionObserver' in window) || !window.CSS?.supports?.('width', '1cqw')) return;
@@ -199,6 +223,136 @@
     const i = new Image();
     i.onload = ok; i.onerror = fail; i.src = src;
   });
+
+  function makeGame(conf, stage, pieces) {
+    const { length, fall, bullet, nose, hits } = conf;
+    const foes = conf.enemies.map((i) => pieces[i].el);
+    const rows = conf.enemies.map((i) => pieces[i].mid);
+    const ship = pieces[conf.ship].el;
+    const shots = conf.bullets.map((i) => pieces[i].el);
+    const shotRows = conf.bullets.map((i) => pieces[i].mid);
+    const [fx, fy, fw, fh] = conf.field;
+    const field = make(fx, fy, fw, fh, 0);
+    field.style.overflow = 'hidden';
+    const intoField = (el, x, y) => {
+      el.style.position = 'absolute';
+      el.style.left = cq(x - fx); el.style.top = cq(y - fy);
+      el.style.opacity = 0;
+      field.appendChild(el);
+      return el;
+    };
+    const at = (el, x, y, extra = '') => { el.style.transform = `translate(${cq(x)}, ${cq(y)})${extra}`; };
+
+    // The next wave, which ends up where the picture shows the enemies
+    const wave = foes.map((el, i) => intoField(el.cloneNode(), pieces[conf.enemies[i]].x, pieces[conf.enemies[i]].y));
+    const extraShots = [0, 1, 2].map((k) => {
+      const src = pieces[conf.bullets[k]];
+      return { el: intoField(src.el.cloneNode(), src.x, src.y), row: src.mid };
+    });
+    const sparks = Array.from({ length: 8 }, (_, i) => {
+      const el = make(0, 0, 7, 7, 7);
+      el.style.background = i % 2 ? '#ffc24a' : '#ff6a4d';
+      return intoField(el, fx, fy);
+    });
+    stage.insertBefore(field, pieces[0].el);
+
+    const label = ({ box, x }) => {
+      const el = make(...box, 0);
+      Object.assign(el.style, { background: '#0a0d16', color: '#f7f7fb', whiteSpace: 'nowrap',
+        font: `600 ${cq(17.4)}/${cq(box[3])} "Space Grotesk", Inter, sans-serif`, textIndent: cq(x - box[0]) });
+      stage.appendChild(el);
+      return el;
+    };
+    const kills = label(conf.kills), time = label(conf.time);
+    const count = (k, t) => { kills.textContent = k; time.textContent = `${t.toFixed(1)}s`; };
+    // Start a round behind, so the first pause lands on the numbers in the picture
+    let baseKills = conf.kills.value - hits.length, baseTime = conf.time.value - length;
+    count(baseKills, baseTime);
+
+    const [px, py, pr] = conf.pause;
+    const ring = make(px - pr, py - pr, pr * 2, pr * 2, pr);
+    ring.style.background = 'rgba(255,255,255,.45)';
+    ring.style.opacity = 0;
+    stage.appendChild(ring);
+
+    const ease = (t) => t * t * (3 - 2 * t);
+    const shipAt = (t) => {
+      let i = 1;
+      while (i < conf.path.length - 1 && t > conf.path[i][0]) i++;
+      const [t0, a] = conf.path[i - 1], [t1, b] = conf.path[i];
+      return a + (b - a) * ease(Math.min(1, Math.max(0, (t - t0) / (t1 - t0))));
+    };
+
+    function frame(t) {
+      at(ship, shipAt(t), 0); // straight sideways, no tilt, as in the game
+
+      sparks.forEach((el) => { el.style.opacity = 0; });
+      extraShots.forEach(({ el }) => { el.style.opacity = 0; });
+      hits.forEach(([i, when], n) => {
+        const mid = pieces[conf.enemies[i]].x + pieces[conf.enemies[i]].w / 2;
+        const hitRow = rows[i] + fall * when;
+        const after = t - when;
+        // The enemy falls, then bursts
+        at(foes[i], 0, fall * Math.min(t, when), after > 0 ? ` scale(${(1 + after * 3).toFixed(3)})` : '');
+        foes[i].style.opacity = after > 0 ? Math.max(0, 1 - after / 0.16) : 1;
+        if (after > 0 && after < 0.42) {
+          const far = 46 * (1 - (1 - after / 0.42) ** 3);
+          sparks.forEach((el, k) => {
+            const a = (k / sparks.length) * Math.PI * 2 + n;
+            at(el, mid - 3.5 - fx + Math.cos(a) * far, hitRow - 3.5 - fy + Math.sin(a) * far);
+            el.style.opacity = 1 - after / 0.42;
+          });
+        }
+        // Three shots in a line, the first landing exactly on time
+        if (n && after < 0) {
+          extraShots.forEach(({ el, row }, k) => {
+            const y = hitRow + 15 - bullet * after + k * 37;
+            if (y > nose) return;
+            at(el, conf.path[0][1] + mid - (pieces[conf.bullets[k]].x + pieces[conf.bullets[k]].w / 2), y - row);
+            el.style.opacity = 1;
+          });
+        }
+      });
+      wave.forEach((el, i) => { at(el, 0, -fall * (length - t)); el.style.opacity = 1; });
+
+      // The three shots in the picture: first they fly off, and at the end they are fired again
+      const toGo = bullet * (length - t);
+      shots.forEach((el, k) => {
+        const flying = t < hits[0][1];
+        at(el, 0, flying ? -bullet * t : toGo);
+        el.style.opacity = flying || shotRows[k] + toGo < nose ? 1 : 0;
+      });
+      count(baseKills + hits.filter(([, when]) => t >= when).length, baseTime + t);
+    }
+
+    function pause() {
+      [...foes, ...shots, ship].forEach((el) => { el.style.transform = ''; el.style.opacity = 1; });
+      [...wave, ...sparks, ...extraShots.map((e) => e.el)].forEach((el) => { el.style.opacity = 0; });
+      baseKills += hits.length; baseTime += length;
+      // Back on the picture's own numbers? Show the picture itself.
+      const same = baseKills === conf.kills.value;
+      kills.style.visibility = time.style.visibility = same ? 'hidden' : '';
+      ring.animate([{ opacity: 1, transform: 'scale(.55)' }, { opacity: 0, transform: 'scale(1.35)' }],
+        { duration: 450, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+    }
+
+    let raf = 0;
+    return {
+      play() {
+        if (raf) return;
+        let t = 0, last = performance.now();
+        kills.style.visibility = time.style.visibility = '';
+        const loop = (now) => {
+          t += Math.min(48, Math.max(0, now - last)) / 1000;
+          last = now;
+          if (t >= length) { raf = 0; pause(); return; }
+          frame(t);
+          raf = requestAnimationFrame(loop);
+        };
+        raf = requestAnimationFrame(loop);
+      },
+    };
+  }
 
   function setup(img, name) {
     const host = img.parentElement;
@@ -244,10 +398,22 @@
       });
       el.style.opacity = 0;
       // Three springs per element, all resting at 0: turn, size, distance travelled
-      pieces.push({ el, move, shown: 0, wait: 0, damping: ENTER_DAMPING, push: 0,
+      pieces.push({ el, move, x, y, w, mid: y + h / 2, done: false, shown: 0, wait: 0, damping: ENTER_DAMPING, push: 0,
         turn: [move.r, 0], size: [move.s - 1, 0], trip: [1, 0] });
     });
+    let cover = null;
+    if (extra.cover) {
+      const c = extra.cover;
+      cover = make(c.x, c.y, c.w, c.h, c.r);
+      cover.style.background = `${c.color} url("${folder}${c.file}") 0 0 / 100% 100%`;
+      cover.style.transition = 'opacity .6s cubic-bezier(0.23, 1, 0.32, 1)';
+      patches.push(cover);
+    }
     stage.append(...patches, ...pieces.map((p) => p.el));
+    const conf = GAME[name];
+    const game = conf ? makeGame(conf, stage, pieces) : null;
+    const actors = conf ? [...conf.enemies, conf.ship, ...conf.bullets].map((i) => pieces[i]) : [];
+    let played = false;
     host.classList.add('swing-host');
     host.appendChild(stage);
 
@@ -268,7 +434,9 @@
       let moving = false;
       pieces.forEach((p) => {
         if (p.wait > 0) { p.wait -= dt; moving = true; return; }
+        if (p.done && !p.push) return;
         if (p.push) {
+          p.done = false;
           p.turn[1] += p.push * p.move.hr;
           p.size[1] += p.move.hs;
           if (p.move.x) p.trip[1] += p.move.hx / p.move.x;
@@ -276,6 +444,7 @@
           p.push = 0;
         }
         p.shown += dt;
+        if (cover && p.move.skew && p.shown > RAYS_DELAY) { cover.style.opacity = 0; cover = null; }
         let still = p.shown > 90;
         [p.turn, p.size, p.trip].forEach((s, k) => {
           for (let t = dt; t > 0; t -= 4) {
@@ -288,8 +457,11 @@
           else still = false;
         });
         if (!still) moving = true;
+        p.done = still;
         draw(p, still);
       });
+      // Once the ship, enemies and bullets have landed, the round begins
+      if (game && !played && actors.every((p) => p.done)) { played = true; game.play(); }
       raf = moving ? requestAnimationFrame(tick) : 0;
     }
     const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
@@ -319,6 +491,12 @@
     io.observe(host);
 
     // If anything fails to load, drop the effect and leave the plain picture
+    if (game && document.fonts) {
+      const font = document.createElement('link');
+      font.rel = 'stylesheet';
+      font.href = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&text=0123456789.s&display=swap';
+      document.head.appendChild(font);
+    }
     Promise.all([src, ...Object.values(extra).map((e) => folder + e.file)].map(load))
       .then(() => { loaded = true; })
       .catch(() => { io.disconnect(); stage.remove(); });
@@ -328,7 +506,9 @@
       const r = card.getBoundingClientRect();
       const dir = e.clientX < r.left + r.width / 2 ? 1 : -1;
       const gap = Math.min(30, 320 / pieces.length);
+      if (played) game.play();
       pieces.forEach((p, i) => {
+        if (actors.includes(p)) return;
         p.push = dir;
         p.wait = Math.max(p.wait, i * gap);
       });
